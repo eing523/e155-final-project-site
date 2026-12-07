@@ -1,0 +1,22 @@
+---
+title: "Documentation"
+---
+
+## Hardware Overview
+ddd
+
+
+## FPGA Memory
+
+ddd
+
+## MCU Randomness
+
+ddd
+
+## Design Materials
+
+Add the project schematic, source-code link, and bill of materials here.
+
+## References
+XYZ

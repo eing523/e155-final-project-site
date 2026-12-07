@@ -1,0 +1,31 @@
+project:
+  type: website
+
+website:
+  title: "Two-Player Maze"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: documentation.qmd
+        text: Documentation
+      - href: fpga-design.qmd
+        text: FPGA Design
+      - href: mcu-design.qmd
+        text: MCU Design
+      - href: results.qmd
+        text: Results
+      - href: team.qmd
+        text: Team
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+
+

@@ -1,0 +1,12 @@
+---
+title: "FPGA Design"
+---
+
+## Overview
+
+The FPGA is responsible for the VGA display logic.
+
+## VGA Timing
+
+The VGA produces a 640 × 480 image.
+

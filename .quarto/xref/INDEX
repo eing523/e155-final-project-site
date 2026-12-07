@@ -1,0 +1,26 @@
+{
+  "acknowledgements.qmd": {
+    "acknowledgements.html": "d16f3b91"
+  },
+  "documentation.qmd": {
+    "documentation.html": "36e9a20c"
+  },
+  "fpga-design.qmd": {
+    "fpga-design.html": "4ccf903e"
+  },
+  "index.qmd": {
+    "index.html": "167b53bf"
+  },
+  "mcu-design.qmd": {
+    "mcu-design.html": "17feb805"
+  },
+  "references.qmd": {
+    "references.html": "60e83e60"
+  },
+  "results.qmd": {
+    "results.html": "60fe7831"
+  },
+  "team.qmd": {
+    "team.html": "5ef48125"
+  }
+}

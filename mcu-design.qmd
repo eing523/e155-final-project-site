@@ -1,0 +1,16 @@
+---
+title: "MCU Design"
+---
+
+## Overview
+
+The MCU manages the game logic of the two-player maze. It reads the player's joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.
+
+## Inputs and Game Flow
+
+- XYZ
+
+
+## SPI
+
+XYZ

@@ -1,0 +1,102 @@
+---
+title: "About the Team"
+format:
+  html:
+    toc: false
+    anchor-sections: false  # This globally disables anchors, just in case
+fontawesome: true
+---
+
+:::: {.team-container}
+
+::: {.team-member}
+<div class="member-name">Emily Ing</div>
+
+![](images/headshot_ei.jpeg){.profile-img}
+
+::: {.social-links}
+[LinkedIn](https://www.linkedin.com/in/emilying523) |
+[GitHub](https://github.com/eing523) |
+[Website](https://eing523.github.io)
+:::
+
+Emily Ing is a junior engineering major at Harvey Mudd College who is interested in problems at the intersection of mechanical and electrical engineering. Outside of engineering, she enjoys drawing and playing tennis.
+:::
+
+::: {.team-member}
+<div class="member-name">Rebecca Kong</div>
+
+![](images/rebecca_headshot.jpg){.profile-img}
+
+::: {.social-links}
+[LinkedIn](https://www.linkedin.com/in/rebecca-kong-b35383304/) |
+[GitHub](https://github.com/rlxkong) |
+[Website](https://rlxkong.github.io/E155-Portfolio/)
+:::
+
+Rebecca Kong is a junior engineering student at Harvey Mudd College who is interested in computer and electrical engineering. Outside of engineering, she plays for the CMS Women's Tennis team.
+:::
+
+::::
+
+```{=html}
+<style>
+h1.title {
+  text-align: center;
+}
+
+.team-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.team-member {
+  flex: 1;
+  min-width: 300px;
+  max-width: 600px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.member-name {
+  font-size: 1.75rem;
+  font-weight: 600;   /* Bold */
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  text-align: center;
+  line-height: 1.2;
+  color: #333;
+}
+
+.team-member img.profile-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 1rem auto;
+  display: block;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.social-links {
+  width: 100%;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: #2563eb;
+  margin: 0 5px;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+}
+</style>

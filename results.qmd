@@ -1,0 +1,21 @@
+---
+title: "Results"
+---
+
+## Project Demonstration
+
+Add a link or video here.
+
+## Verification
+
+The system can be checked at both the module and hardware levels:
+
+- Confirm that VGA synchronization and the active display region follow the
+  intended timing.
+- Verify that SPI messages update reel outcomes and credit displays.
+- XYZ
+
+## Project Development
+
+Add photos of the completed hardware, development milestones, and any
+quantitative results here.
