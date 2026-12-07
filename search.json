@@ -1,0 +1,170 @@
+[
+  {
+    "objectID": "team.html",
+    "href": "team.html",
+    "title": "About the Team",
+    "section": "",
+    "text": "Emily Ing\n\n\n\nLinkedIn | GitHub | Website\n\nEmily Ing is a junior engineering major at Harvey Mudd College who is interested in problems at the intersection of mechanical and electrical engineering. Outside of engineering, she enjoys drawing and playing tennis.\n\n\n\nRebecca Kong\n\n\n\nLinkedIn | GitHub | Website\n\nRebecca Kong is a junior engineering student at Harvey Mudd College who is interested in computer and electrical engineering. Outside of engineering, she plays for the CMS Women’s Tennis team."
+  },
+  {
+    "objectID": "mcu-design.html",
+    "href": "mcu-design.html",
+    "title": "MCU Design",
+    "section": "",
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
+  },
+  {
+    "objectID": "mcu-design.html#overview",
+    "href": "mcu-design.html#overview",
+    "title": "MCU Design",
+    "section": "",
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
+  },
+  {
+    "objectID": "mcu-design.html#inputs-and-game-flow",
+    "href": "mcu-design.html#inputs-and-game-flow",
+    "title": "MCU Design",
+    "section": "Inputs and Game Flow",
+    "text": "Inputs and Game Flow\n\nXYZ"
+  },
+  {
+    "objectID": "mcu-design.html#spi",
+    "href": "mcu-design.html#spi",
+    "title": "MCU Design",
+    "section": "SPI",
+    "text": "SPI\nXYZ"
+  },
+  {
+    "objectID": "fpga-design.html",
+    "href": "fpga-design.html",
+    "title": "FPGA Design",
+    "section": "",
+    "text": "The FPGA is responsible for the VGA display logic."
+  },
+  {
+    "objectID": "fpga-design.html#overview",
+    "href": "fpga-design.html#overview",
+    "title": "FPGA Design",
+    "section": "",
+    "text": "The FPGA is responsible for the VGA display logic."
+  },
+  {
+    "objectID": "fpga-design.html#vga-timing",
+    "href": "fpga-design.html#vga-timing",
+    "title": "FPGA Design",
+    "section": "VGA Timing",
+    "text": "VGA Timing\nThe VGA produces a 640 × 480 image."
+  },
+  {
+    "objectID": "documentation.html",
+    "href": "documentation.html",
+    "title": "Documentation",
+    "section": "",
+    "text": "ddd"
+  },
+  {
+    "objectID": "documentation.html#hardware-overview",
+    "href": "documentation.html#hardware-overview",
+    "title": "Documentation",
+    "section": "",
+    "text": "ddd"
+  },
+  {
+    "objectID": "documentation.html#fpga-memory",
+    "href": "documentation.html#fpga-memory",
+    "title": "Documentation",
+    "section": "FPGA Memory",
+    "text": "FPGA Memory\nddd"
+  },
+  {
+    "objectID": "documentation.html#mcu-randomness",
+    "href": "documentation.html#mcu-randomness",
+    "title": "Documentation",
+    "section": "MCU Randomness",
+    "text": "MCU Randomness\nddd"
+  },
+  {
+    "objectID": "documentation.html#design-materials",
+    "href": "documentation.html#design-materials",
+    "title": "Documentation",
+    "section": "Design Materials",
+    "text": "Design Materials\nAdd the project schematic, source-code link, and bill of materials here."
+  },
+  {
+    "objectID": "documentation.html#references",
+    "href": "documentation.html#references",
+    "title": "Documentation",
+    "section": "References",
+    "text": "References\nXYZ"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "",
+    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
+  },
+  {
+    "objectID": "index.html#project-abstract",
+    "href": "index.html#project-abstract",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "",
+    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
+  },
+  {
+    "objectID": "index.html#project-motivation",
+    "href": "index.html#project-motivation",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "Project Motivation",
+    "text": "Project Motivation\nXYZ"
+  },
+  {
+    "objectID": "index.html#project-demo",
+    "href": "index.html#project-demo",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "Project Demo",
+    "text": "Project Demo\nAdd your project demonstration video here when it is ready to share."
+  },
+  {
+    "objectID": "index.html#system-block-diagram",
+    "href": "index.html#system-block-diagram",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "System Block Diagram",
+    "text": "System Block Diagram\nThe MCU handles player input and game logic."
+  },
+  {
+    "objectID": "index.html#acknowledgements",
+    "href": "index.html#acknowledgements",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements"
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "Add a link or video here."
+  },
+  {
+    "objectID": "results.html#project-demonstration",
+    "href": "results.html#project-demonstration",
+    "title": "Results",
+    "section": "",
+    "text": "Add a link or video here."
+  },
+  {
+    "objectID": "results.html#verification",
+    "href": "results.html#verification",
+    "title": "Results",
+    "section": "Verification",
+    "text": "Verification\nThe system can be checked at both the module and hardware levels:\n\nConfirm that VGA synchronization and the active display region follow the intended timing.\nVerify that SPI messages update reel outcomes and credit displays.\nXYZ"
+  },
+  {
+    "objectID": "results.html#project-development",
+    "href": "results.html#project-development",
+    "title": "Results",
+    "section": "Project Development",
+    "text": "Project Development\nAdd photos of the completed hardware, development milestones, and any quantitative results here."
+  }
+]
