@@ -7,39 +7,53 @@
     "text": "Emily Ing\n\n\n\nLinkedIn | GitHub | Website\n\nEmily Ing is a junior engineering major at Harvey Mudd College who is interested in problems at the intersection of mechanical and electrical engineering. Outside of engineering, she enjoys drawing and playing tennis.\n\n\n\nRebecca Kong\n\n\n\nLinkedIn | GitHub | Website\n\nRebecca Kong is a junior engineering student at Harvey Mudd College who is interested in computer and electrical engineering. Outside of engineering, she plays for the CMS Women’s Tennis team."
   },
   {
-    "objectID": "references.html",
-    "href": "references.html",
-    "title": "References",
+    "objectID": "mcu-design.html",
+    "href": "mcu-design.html",
+    "title": "MCU Design",
     "section": "",
-    "text": "iCE40 UltraPlus family data sheet\nSTM32L432KC product documentation\nVGA 640 × 480 timing reference"
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "E155 Final Project Portfolio Website",
+    "objectID": "mcu-design.html#overview",
+    "href": "mcu-design.html#overview",
+    "title": "MCU Design",
     "section": "",
-    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
   },
   {
-    "objectID": "index.html#project-abstract",
-    "href": "index.html#project-abstract",
-    "title": "E155 Final Project Portfolio Website",
+    "objectID": "mcu-design.html#inputs-and-game-flow",
+    "href": "mcu-design.html#inputs-and-game-flow",
+    "title": "MCU Design",
+    "section": "Inputs and Game Flow",
+    "text": "Inputs and Game Flow\n\nXYZ"
+  },
+  {
+    "objectID": "mcu-design.html#spi",
+    "href": "mcu-design.html#spi",
+    "title": "MCU Design",
+    "section": "SPI",
+    "text": "SPI\nXYZ"
+  },
+  {
+    "objectID": "fpga-design.html",
+    "href": "fpga-design.html",
+    "title": "FPGA Design",
     "section": "",
-    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
+    "text": "The FPGA is responsible for the VGA display logic."
   },
   {
-    "objectID": "index.html#project-demo",
-    "href": "index.html#project-demo",
-    "title": "E155 Final Project Portfolio Website",
-    "section": "Project Demo",
-    "text": "Project Demo\nAdd your project demonstration video here when it is ready to share."
+    "objectID": "fpga-design.html#overview",
+    "href": "fpga-design.html#overview",
+    "title": "FPGA Design",
+    "section": "",
+    "text": "The FPGA is responsible for the VGA display logic."
   },
   {
-    "objectID": "index.html#system-block-diagram",
-    "href": "index.html#system-block-diagram",
-    "title": "E155 Final Project Portfolio Website",
-    "section": "System Block Diagram",
-    "text": "System Block Diagram\nThe MCU handles player input and game logic."
+    "objectID": "fpga-design.html#vga-timing",
+    "href": "fpga-design.html#vga-timing",
+    "title": "FPGA Design",
+    "section": "VGA Timing",
+    "text": "VGA Timing\nThe VGA produces a 640 × 480 image."
   },
   {
     "objectID": "documentation.html",
@@ -77,74 +91,53 @@
     "text": "Design Materials\nAdd the project schematic, source-code link, and bill of materials here."
   },
   {
-    "objectID": "acknowledgements.html",
-    "href": "acknowledgements.html",
-    "title": "Acknowledgements",
+    "objectID": "documentation.html#references",
+    "href": "documentation.html#references",
+    "title": "Documentation",
+    "section": "References",
+    "text": "References\nXYZ"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "E155 Final Project Portfolio Website",
     "section": "",
-    "text": "Thank you to the instructors, course staff, classmates, and everyone who provided guidance, feedback, or encouragement throughout the project.\nAdd any specific acknowledgements for your team here."
+    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
   },
   {
-    "objectID": "fpga-design.html",
-    "href": "fpga-design.html",
-    "title": "FPGA Design",
+    "objectID": "index.html#project-abstract",
+    "href": "index.html#project-abstract",
+    "title": "E155 Final Project Portfolio Website",
     "section": "",
-    "text": "The FPGA is responsible for the VGA display logic."
+    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
   },
   {
-    "objectID": "fpga-design.html#overview",
-    "href": "fpga-design.html#overview",
-    "title": "FPGA Design",
-    "section": "",
-    "text": "The FPGA is responsible for the VGA display logic."
+    "objectID": "index.html#project-motivation",
+    "href": "index.html#project-motivation",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "Project Motivation",
+    "text": "Project Motivation\nXYZ"
   },
   {
-    "objectID": "fpga-design.html#vga-timing",
-    "href": "fpga-design.html#vga-timing",
-    "title": "FPGA Design",
-    "section": "VGA Timing",
-    "text": "VGA Timing\nThe VGA produces a 640 × 480 image."
+    "objectID": "index.html#project-demo",
+    "href": "index.html#project-demo",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "Project Demo",
+    "text": "Project Demo\nAdd your project demonstration video here when it is ready to share."
   },
   {
-    "objectID": "fpga-design.html#core-modules",
-    "href": "fpga-design.html#core-modules",
-    "title": "FPGA Design",
-    "section": "Core Modules",
-    "text": "Core Modules\n\nVGA controller: tracks the current pixel position and generates sync signals.\nMemory controller: selects symbol pixels for the current reel and screen position.\nSPI receiver: accepts reel outcomes and credit values from the MCU.\nDisplay logic: animates reel motion and drives the seven-segment outputs."
+    "objectID": "index.html#system-block-diagram",
+    "href": "index.html#system-block-diagram",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "System Block Diagram",
+    "text": "System Block Diagram\nThe MCU handles player input and game logic."
   },
   {
-    "objectID": "fpga-design.html#symbol-storage",
-    "href": "fpga-design.html#symbol-storage",
-    "title": "FPGA Design",
-    "section": "Symbol Storage",
-    "text": "Symbol Storage\nSymbol images are stored in the FPGA’s embedded memory. The memory controller maps screen coordinates to sprite addresses and accounts for the scaling used to make the symbols visible on the VGA display."
-  },
-  {
-    "objectID": "mcu-design.html",
-    "href": "mcu-design.html",
-    "title": "MCU Design",
-    "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
-  },
-  {
-    "objectID": "mcu-design.html#overview",
-    "href": "mcu-design.html#overview",
-    "title": "MCU Design",
-    "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
-  },
-  {
-    "objectID": "mcu-design.html#inputs-and-game-flow",
-    "href": "mcu-design.html#inputs-and-game-flow",
-    "title": "MCU Design",
-    "section": "Inputs and Game Flow",
-    "text": "Inputs and Game Flow\n\nXYZ"
-  },
-  {
-    "objectID": "mcu-design.html#random-outcomes-and-spi",
-    "href": "mcu-design.html#random-outcomes-and-spi",
-    "title": "MCU Design",
-    "section": "Random Outcomes and SPI",
-    "text": "Random Outcomes and SPI\nThe MCU uses its hardware random-number generator to choose the final symbols. It sends the reel outcomes to the FPGA, waits for the animation to finish, and then sends updated winnings and credit totals for display."
+    "objectID": "index.html#acknowledgements",
+    "href": "index.html#acknowledgements",
+    "title": "E155 Final Project Portfolio Website",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements"
   },
   {
     "objectID": "results.html",
@@ -173,40 +166,5 @@
     "title": "Results",
     "section": "Project Development",
     "text": "Project Development\nAdd photos of the completed hardware, development milestones, and any quantitative results here."
-  },
-  {
-    "objectID": "mcu-design.html#spi",
-    "href": "mcu-design.html#spi",
-    "title": "MCU Design",
-    "section": "SPI",
-    "text": "SPI\nXYZ"
-  },
-  {
-    "objectID": "index.html#project-motivation",
-    "href": "index.html#project-motivation",
-    "title": "E155 Final Project Portfolio Website",
-    "section": "Project Motivation",
-    "text": "Project Motivation\nXYZ"
-  },
-  {
-    "objectID": "index.html#acknowledgements",
-    "href": "index.html#acknowledgements",
-    "title": "E155 Final Project Portfolio Website",
-    "section": "Acknowledgements",
-    "text": "Acknowledgements"
-  },
-  {
-    "objectID": "documentation.html#references",
-    "href": "documentation.html#references",
-    "title": "Documentation",
-    "section": "References",
-    "text": "References\nXYZ"
-  },
-  {
-    "objectID": "team.html#emily-ing",
-    "href": "team.html#emily-ing",
-    "title": "About the Team",
-    "section": "",
-    "text": "LinkedIn | GitHub\nEmily Ing is a junior engineering major interested in mechanical and electrical engineering at Harvey Mudd College."
   }
 ]
