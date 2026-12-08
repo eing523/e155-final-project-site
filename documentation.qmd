@@ -5,16 +5,20 @@ title: "Documentation"
 ## Hardware Overview
 ddd
 
+Github repository link: [insert link]
 
-## FPGA Memory
+note: make sure to have a README in the repo
+
+
+## FPGA VGA Display
 
 ddd
 
-## MCU Randomness
+## MCU Game Logic
 
 ddd
 
-## Design Materials
+## Bill of Materials
 
 Add the project schematic, source-code link, and bill of materials here.
 

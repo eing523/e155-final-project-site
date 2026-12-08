@@ -6,6 +6,10 @@ title: "FPGA Design"
 
 The FPGA is responsible for the VGA display logic.
 
+## Block Diagrams
+
+
+
 ## VGA Timing
 
 The VGA produces a 640 × 480 image.

@@ -6,6 +6,7 @@ title: "E155 Final Project Portfolio Website"
 
 This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA.
 
+
 ## Project Motivation
 XYZ
 
@@ -13,8 +14,17 @@ XYZ
 
 Add your project demonstration video here when it is ready to share.
 
-## System Block Diagram
+## Schematics
 
-The MCU handles player input and game logic.
+Insert circuitry here
+
+## New Hardware Used
+
+New hardware here.
 
 ## Acknowledgements
+
+The team would like to first thank Prof Brake and Prof Spencer for all the guidance and support provided throughout the project and the class. The labs proved valuable in helping build the necessary skills and knowledge to complete this project successfully.
+
+The team would also like to thank their peers for providing feedback and support throughout the project. The days in the lab working alongside other teams was a great motivation in helping the team stay focused and committed to the project.
+

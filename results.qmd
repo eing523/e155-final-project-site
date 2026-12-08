@@ -4,7 +4,13 @@ title: "Results"
 
 ## Project Demonstration
 
-Add a link or video here.
+Add a video here.
+videos should be titled <LastName1>_<LastName2>_<VideoName> to clearly identify your videos in the folder.
+
+Use the storytelling worksheet to help plan and structure your video:
+https://hmc-e155.github.io/project/storytelling-worksheet.html
+
+also add photos!
 
 ## Verification
 
@@ -19,3 +25,5 @@ The system can be checked at both the module and hardware levels:
 
 Add photos of the completed hardware, development milestones, and any
 quantitative results here.
+
+## Quantitative Results (where applicable)
