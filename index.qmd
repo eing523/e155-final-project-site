@@ -20,7 +20,7 @@ Insert circuitry here
 
 ## New Hardware Used
 
-New hardware here.
+The team used a 2-axis analog thumb joystick module so the user can control the sprite's movement in both the x and y directions. The team also used a VGA display to display the entire game.
 
 ## Acknowledgements
 

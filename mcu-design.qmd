@@ -6,9 +6,39 @@ title: "MCU Design"
 
 The MCU manages the game logic of the two-player maze. It reads the player's joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.
 
-## Inputs and Game Flow
+### Game Logic
 
-- XYZ
+## Joystick module
+
+The joystick module contains the logic for x and y axis movement for the two joysticks, respectively.
+
+The design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.
+
+There is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.
+
+A helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.
+
+There is also logic for updating the position of the sprite based on the analog input from the joystick. 
+
+Logic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.
+
+## Countdown module
+
+The countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.
+
+When the timer reaches 0, the game stops and displays a "YOU LOSE" message on the VGA display. These messages are controlled by logic in the game end module.
+
+## Game end module
+
+The game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.
+
+When the players complete the maze, a "YOU WIN" message is displayed on the VGA display. When the countdown timer reaches 0, a "YOU LOSE" message is displayed on the VGA display.
+
+The player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.
+
+## Wall physics logic
+
+
 
 
 ## SPI
