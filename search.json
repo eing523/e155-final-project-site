@@ -21,18 +21,25 @@
     "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
   },
   {
-    "objectID": "mcu-design.html#inputs-and-game-flow",
-    "href": "mcu-design.html#inputs-and-game-flow",
+    "objectID": "mcu-design.html#game-logic",
+    "href": "mcu-design.html#game-logic",
     "title": "MCU Design",
-    "section": "Inputs and Game Flow",
-    "text": "Inputs and Game Flow\n\nXYZ"
+    "section": "Game Logic",
+    "text": "Game Logic\n\nJoystick module\nThe joystick module contains the logic for x and y axis movement for the two joysticks, respectively.\nThe design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.\nThere is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.\nA helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.\nThere is also logic for updating the position of the sprite based on the analog input from the joystick.\nLogic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.\n\n\nCountdown module\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.\n\n\nGame end module\nThe game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.\nWhen the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.\nThe player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.\n\n\nMaze module\nThis module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.\n\n\nWall physics module\n\n\nTick module\n\n\nADC\n\n\nSPI\nXYZ"
   },
   {
-    "objectID": "mcu-design.html#spi",
-    "href": "mcu-design.html#spi",
+    "objectID": "mcu-design.html#schematics",
+    "href": "mcu-design.html#schematics",
     "title": "MCU Design",
-    "section": "SPI",
-    "text": "SPI\nXYZ"
+    "section": "Schematics",
+    "text": "Schematics\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit."
+  },
+  {
+    "objectID": "mcu-design.html#results",
+    "href": "mcu-design.html#results",
+    "title": "MCU Design",
+    "section": "Results",
+    "text": "Results"
   },
   {
     "objectID": "fpga-design.html",
@@ -53,42 +60,63 @@
     "href": "fpga-design.html#vga-timing",
     "title": "FPGA Design",
     "section": "VGA Timing",
-    "text": "VGA Timing\nThe VGA produces a 640 × 480 image."
+    "text": "VGA Timing\nThe VGA produces a 640 × 480 image.\n\nModule 1\n\n\nModule 2"
+  },
+  {
+    "objectID": "fpga-design.html#block-diagrams",
+    "href": "fpga-design.html#block-diagrams",
+    "title": "FPGA Design",
+    "section": "Block Diagrams",
+    "text": "Block Diagrams\n\n\n\n\n\n\nNoteTop level block diagram\n\n\n\n\n\n\nFigure 1: Block diagram of the top level module.\n\n\n\n\n\n\n\n\n\nNoteRenderer block diagram\n\n\n\n\n\n\nFigure 2: Block diagram of the renderer module.\n\n\n\n\n\n\n\n\n\nNoteCountdown block diagram\n\n\n\n\n\n\nFigure 3: Block diagram of the countdown module.\n\n\n\n\n\n\n\n\n\nNoteSPI block diagram\n\n\n\n\n\n\nFigure 4: Block diagram of the SPI module."
+  },
+  {
+    "objectID": "fpga-design.html#schematics",
+    "href": "fpga-design.html#schematics",
+    "title": "FPGA Design",
+    "section": "Schematics",
+    "text": "Schematics\nxyz"
+  },
+  {
+    "objectID": "fpga-design.html#results",
+    "href": "fpga-design.html#results",
+    "title": "FPGA Design",
+    "section": "Results",
+    "text": "Results\n\nTestbench Results\n\n\n\n\n\n\nNoteVGA window timing functionality\n\n\n\n\n\n\nFigure 5: VGA window timing functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI byte functionality\n\n\n\n\n\n\nFigure 6: SPI byte functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI packet functionality\n\n\n\n\n\n\nFigure 7: SPI packet functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI maze functionality\n\n\n\n\n\n\nFigure 8: SPI maze functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI RAM functionality\n\n\n\n\n\n\nFigure 9: SPI RAM functionality.\n\n\n\n\n\nOscilloscope Traces\n\n\n\n\n\n\nNoteHSYNC readings\n\n\n\n\n\n\nFigure 10: HSYNC low pulse reading.\n\nFigure 11: HSYNC period reading.\n\n\n\n\n\n\n\n\n\nNoteVSYNC readings\n\n\n\n\n\n\nFigure 12: VSYNC low pulse reading.\n\nFigure 13: VSYNC period reading."
   },
   {
     "objectID": "documentation.html",
     "href": "documentation.html",
     "title": "Documentation",
     "section": "",
-    "text": "ddd"
+    "text": "The Github repository link is found here.\nnote: make sure to have a README in the repo"
   },
   {
     "objectID": "documentation.html#hardware-overview",
     "href": "documentation.html#hardware-overview",
     "title": "Documentation",
     "section": "",
-    "text": "ddd"
+    "text": "The Github repository link is found here.\nnote: make sure to have a README in the repo"
   },
   {
-    "objectID": "documentation.html#fpga-memory",
-    "href": "documentation.html#fpga-memory",
+    "objectID": "documentation.html#fpga---vga-display",
+    "href": "documentation.html#fpga---vga-display",
     "title": "Documentation",
-    "section": "FPGA Memory",
-    "text": "FPGA Memory\nddd"
+    "section": "FPGA - VGA Display",
+    "text": "FPGA - VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to insert link here, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nTo view more information about the VGA display in depth, see the FPGA Design page."
   },
   {
-    "objectID": "documentation.html#mcu-randomness",
-    "href": "documentation.html#mcu-randomness",
+    "objectID": "documentation.html#mcu---game-logic",
+    "href": "documentation.html#mcu---game-logic",
     "title": "Documentation",
-    "section": "MCU Randomness",
-    "text": "MCU Randomness\nddd"
+    "section": "MCU - Game Logic",
+    "text": "MCU - Game Logic\nThe game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.\nTo view more information about the game logic in depth, see the MCU Design page."
   },
   {
-    "objectID": "documentation.html#design-materials",
-    "href": "documentation.html#design-materials",
+    "objectID": "documentation.html#bill-of-materials",
+    "href": "documentation.html#bill-of-materials",
     "title": "Documentation",
-    "section": "Design Materials",
-    "text": "Design Materials\nAdd the project schematic, source-code link, and bill of materials here."
+    "section": "Bill of Materials",
+    "text": "Bill of Materials\n\n\n\n\n\n\n\n\n\n\nName\nSupplier\nQuantity\nPrice (including tax + shipping)\n\n\n\n\n\n2-axis analog thumb joystick module\nAmazon\nx1\n$4.85\n\n\n\nDE-15 (VGA) female connector\nAmazon\nx1\n$9.92\n\n\n\nVGA Display\nHMC Stockroom\nx1\n$0\n\n\n\nSTM32L432KC Microcontroller\nSTMicroelectronics\nx1\nE155 teaching team\n\n\n\nUPDuino v3.1 ICE40 UP5K FPGA\ntinyVision.ai\nx1\nE155 teaching team\n\n\n\n\n\nTotal\n$19.62\n\n\n\n\nThe following links are provided for reference to the hardware used in this project:\n\n2-axis analog thumb joystick module purchase link\n2-axis analog thumb joystick module datasheet\nDE-15 (VGA) female connector purchase link"
   },
   {
     "objectID": "documentation.html#references",
@@ -100,58 +128,58 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "E155 Final Project Portfolio Website",
+    "title": "Two-Player Maze Game",
     "section": "",
-    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
+    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The players will control these axes through two separate joysticks. The goal is to finish the maze before the countdown timer reaches 0.\nThe game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
   },
   {
     "objectID": "index.html#project-abstract",
     "href": "index.html#project-abstract",
-    "title": "E155 Final Project Portfolio Website",
+    "title": "Two-Player Maze Game",
     "section": "",
-    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
+    "text": "This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The players will control these axes through two separate joysticks. The goal is to finish the maze before the countdown timer reaches 0.\nThe game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA."
   },
   {
     "objectID": "index.html#project-motivation",
     "href": "index.html#project-motivation",
-    "title": "E155 Final Project Portfolio Website",
+    "title": "Two-Player Maze Game",
     "section": "Project Motivation",
     "text": "Project Motivation\nXYZ"
   },
   {
     "objectID": "index.html#project-demo",
     "href": "index.html#project-demo",
-    "title": "E155 Final Project Portfolio Website",
+    "title": "Two-Player Maze Game",
     "section": "Project Demo",
     "text": "Project Demo\nAdd your project demonstration video here when it is ready to share."
   },
   {
-    "objectID": "index.html#system-block-diagram",
-    "href": "index.html#system-block-diagram",
-    "title": "E155 Final Project Portfolio Website",
-    "section": "System Block Diagram",
-    "text": "System Block Diagram\nThe MCU handles player input and game logic."
+    "objectID": "index.html#new-hardware-used",
+    "href": "index.html#new-hardware-used",
+    "title": "Two-Player Maze Game",
+    "section": "New Hardware Used",
+    "text": "New Hardware Used\nThe team used a 2-axis analog thumb joystick module so the user can control the sprite’s movement in both the x and y directions. The team also used a VGA display to display the entire game."
   },
   {
     "objectID": "index.html#acknowledgements",
     "href": "index.html#acknowledgements",
-    "title": "E155 Final Project Portfolio Website",
+    "title": "Two-Player Maze Game",
     "section": "Acknowledgements",
-    "text": "Acknowledgements"
+    "text": "Acknowledgements\nThe team would like to first thank Prof Brake and Prof Spencer for all the guidance and support provided throughout the project and the class. The labs proved valuable in helping build the necessary skills and knowledge to complete this project successfully.\nThe team would also like to thank their peers for providing feedback and support throughout the project. The days in the lab working alongside other teams was a great motivation in helping the team stay focused and committed to the project."
   },
   {
     "objectID": "results.html",
     "href": "results.html",
     "title": "Results",
     "section": "",
-    "text": "Add a link or video here."
+    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos!"
   },
   {
     "objectID": "results.html#project-demonstration",
     "href": "results.html#project-demonstration",
     "title": "Results",
     "section": "",
-    "text": "Add a link or video here."
+    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos!"
   },
   {
     "objectID": "results.html#verification",
@@ -166,5 +194,12 @@
     "title": "Results",
     "section": "Project Development",
     "text": "Project Development\nAdd photos of the completed hardware, development milestones, and any quantitative results here."
+  },
+  {
+    "objectID": "results.html#quantitative-results-where-applicable",
+    "href": "results.html#quantitative-results-where-applicable",
+    "title": "Results",
+    "section": "Quantitative Results (where applicable)",
+    "text": "Quantitative Results (where applicable)"
   }
 ]

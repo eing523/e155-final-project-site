@@ -136,9 +136,9 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#hardware-overview" id="toc-hardware-overview" class="nav-link active" data-scroll-target="#hardware-overview">Hardware Overview</a></li>
-  <li><a href="#fpga-memory" id="toc-fpga-memory" class="nav-link" data-scroll-target="#fpga-memory">FPGA Memory</a></li>
-  <li><a href="#mcu-randomness" id="toc-mcu-randomness" class="nav-link" data-scroll-target="#mcu-randomness">MCU Randomness</a></li>
-  <li><a href="#design-materials" id="toc-design-materials" class="nav-link" data-scroll-target="#design-materials">Design Materials</a></li>
+  <li><a href="#fpga---vga-display" id="toc-fpga---vga-display" class="nav-link" data-scroll-target="#fpga---vga-display">FPGA - VGA Display</a></li>
+  <li><a href="#mcu---game-logic" id="toc-mcu---game-logic" class="nav-link" data-scroll-target="#mcu---game-logic">MCU - Game Logic</a></li>
+  <li><a href="#bill-of-materials" id="toc-bill-of-materials" class="nav-link" data-scroll-target="#bill-of-materials">Bill of Materials</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -167,19 +167,89 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="hardware-overview" class="level2">
 <h2 class="anchored" data-anchor-id="hardware-overview">Hardware Overview</h2>
-<p>ddd</p>
+<p>The Github repository link is found <a href="https://github.com/rlxkong/E155-Final-Project">here</a>.</p>
+<p>note: make sure to have a README in the repo</p>
 </section>
-<section id="fpga-memory" class="level2">
-<h2 class="anchored" data-anchor-id="fpga-memory">FPGA Memory</h2>
-<p>ddd</p>
+<section id="fpga---vga-display" class="level2">
+<h2 class="anchored" data-anchor-id="fpga---vga-display">FPGA - VGA Display</h2>
+<p>To display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to <a href="">insert link here</a>, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.</p>
+<p>To view more information about the VGA display in depth, see the <a href="./fpga-design.html">FPGA Design</a> page.</p>
 </section>
-<section id="mcu-randomness" class="level2">
-<h2 class="anchored" data-anchor-id="mcu-randomness">MCU Randomness</h2>
-<p>ddd</p>
+<section id="mcu---game-logic" class="level2">
+<h2 class="anchored" data-anchor-id="mcu---game-logic">MCU - Game Logic</h2>
+<p>The game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.</p>
+<p>To view more information about the game logic in depth, see the <a href="./mcu-design.html">MCU Design</a> page.</p>
 </section>
-<section id="design-materials" class="level2">
-<h2 class="anchored" data-anchor-id="design-materials">Design Materials</h2>
-<p>Add the project schematic, source-code link, and bill of materials here.</p>
+<section id="bill-of-materials" class="level2">
+<h2 class="anchored" data-anchor-id="bill-of-materials">Bill of Materials</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 7%">
+<col style="width: 14%">
+<col style="width: 23%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Supplier</th>
+<th style="text-align: center;">Quantity</th>
+<th style="text-align: center;">Price (including tax + shipping)</th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2-axis analog thumb joystick module</td>
+<td style="text-align: center;">Amazon</td>
+<td style="text-align: center;">x1</td>
+<td style="text-align: center;">$4.85</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">DE-15 (VGA) female connector</td>
+<td style="text-align: center;">Amazon</td>
+<td style="text-align: center;">x1</td>
+<td style="text-align: center;">$9.92</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">VGA Display</td>
+<td style="text-align: center;">HMC Stockroom</td>
+<td style="text-align: center;">x1</td>
+<td style="text-align: center;">$0</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">STM32L432KC Microcontroller</td>
+<td style="text-align: center;">STMicroelectronics</td>
+<td style="text-align: center;">x1</td>
+<td style="text-align: center;">E155 teaching team</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">UPDuino v3.1 ICE40 UP5K FPGA</td>
+<td style="text-align: center;">tinyVision.ai</td>
+<td style="text-align: center;">x1</td>
+<td style="text-align: center;">E155 teaching team</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Total</td>
+<td style="text-align: center;">$19.62</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p>The following links are provided for reference to the hardware used in this project:</p>
+<ul>
+<li><p>2-axis analog thumb joystick module <a href="https://www.amazon.com/dp/B0DSZ9D9WH?lv=shuf&amp;psc=1&amp;keywords=analog+joystick&amp;dib_tag=se&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;dib=eyJ2IjoiMSJ9.budBdlbTMzJjCmENQYw9f4Bn4jtJt_4a62McaeAxyBxWLOo5rKVRJ40i_PAIflMV2thZATz8HiYEWsYUd5l0klVLlwUuO2Zegii0ya7xpY3L4FP0Z9NYX_Th3mo_F4dNKHFu3XunYIsYESaWcVv8ggMP4Qy8xpR6XASFAaApz2YsbmAbAP7xkuuZ-1HxMOy5G254OAW4Ls8Bb4GotXDjT5AjefwOj0B7J1V44K5rjuQePLNxbFtOfC6PjuWLZPwukiazpmWjgFAfkzbgg5SGN5_-_Q-ch9jVrMGXPD4DL1Q.rXXocoC4zSR04v7Hx7P2ctI_4VakJPqJ63Kbmvo884w&amp;qid=1792983991&amp;sr=8-1-spons&amp;channelId=500&amp;plpRedirect=mhFallback">purchase link</a></p></li>
+<li><p>2-axis analog thumb joystick module <a href="https://manuals.plus/m/062a9dfbb4b1afe5886d605e4bc25d0a469c4cdd3e7c28dd77b39e6a0b75c8c3.pdf">datasheet</a></p></li>
+<li><p>DE-15 (VGA) female connector <a href="https://www.amazon.com/dp/B099928K5Z?lv=shuf&amp;crid=2CZ55RWYHD3GB&amp;keywords=DE-15+%28VGA%29+female+connector%2Fbreakout&amp;sprefix=de-15+vga+female+connector%2Fbreakout%2Caps%2C213&amp;dib_tag=se&amp;dib=eyJ2IjoiMSJ9.BmmNkAkM-O5s4OV3VS1Lcv5wuY2SMgogiFB9SYynaeGghGb1YENsWZrc08Z_K4CMfSMSyEBfq6_TyEDFmBGgb8fkse30QQuDCfkg_YBUe6mO-6Uz0nwe1IaF2Fk9pJWHWF3b3Henr2kQK92sPMBfjucRbuJ-RyJAEjIg-N6i9dboyyrA6eImquOLA_KTXlPWqInf9uljYbgMi2_k4-rwU8AQwCe96j0mkTutLP_92M4.o-4P4yKvBNq_vDrlOpi9A07pb8bejyodL1YLX0Hv_zw&amp;qid=1792989480&amp;sr=8-2&amp;channelId=500&amp;plpRedirect=mhFallback">purchase link</a></p></li>
+</ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
