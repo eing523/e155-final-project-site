@@ -6,7 +6,16 @@ title: "FPGA Design"
 
 The FPGA is responsible for the VGA display logic.
 
-### Block Diagrams
+## VGA Timing
+
+The VGA produces a 640 × 480 image.
+
+### Module 1
+
+### Module 2
+
+
+## Block Diagrams
 
 ::: {.callout-note collapse="true"}
 ## Top level block diagram
@@ -37,8 +46,67 @@ Figure 4: Block diagram of the SPI module.
 :::
 
 ## Schematics
+xyz
 
-## VGA Timing
+## Results
+### Testbench Results
 
-The VGA produces a 640 × 480 image.
+::: {.callout-note collapse="true"}
+## VGA window timing functionality
+![](images/tb/window_timing_waves.png)
 
+Figure 5: VGA window timing functionality.
+:::
+
+::: {.callout-note collapse="true"}
+## SPI byte functionality
+![](images/tb/spi_byte_validation.png)
+
+Figure 6: SPI byte functionality.
+:::
+
+::: {.callout-note collapse="true"}
+## SPI packet functionality
+![](images/tb/spi_first_packet.png)
+
+Figure 7: SPI packet functionality.
+:::
+
+::: {.callout-note collapse="true"}
+## SPI maze functionality
+![](images/tb/spi_maze_load.png)
+
+Figure 8: SPI maze functionality.
+:::
+
+::: {.callout-note collapse="true"}
+## SPI RAM functionality
+![](images/tb/spi_RAM_readback.png)
+
+Figure 9: SPI RAM functionality.
+:::
+
+### Oscilloscope Traces
+
+::: {.callout-note collapse="true"}
+## HSYNC readings
+![](images/tb/hsync_low_pulse.png)
+
+Figure 10: HSYNC low pulse reading.
+
+![](images/tb/hsync_period.png)
+
+Figure 11: HSYNC period reading.
+
+:::
+
+::: {.callout-note collapse="true"}
+## VSYNC readings
+![](images/tb/vsync_low_pulse.png)
+
+Figure 12: VSYNC low pulse reading.
+
+![](images/tb/vsync_period.png)
+
+Figure 13: VSYNC period reading.
+:::

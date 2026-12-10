@@ -1,5 +1,5 @@
 ---
-title: "E155 Final Project Portfolio Website"
+title: "Two-Player Maze Game"
 ---
 
 ## Project Abstract
@@ -15,10 +15,6 @@ XYZ
 ## Project Demo
 
 Add your project demonstration video here when it is ready to share.
-
-## Schematics
-
-Insert circuitry here
 
 ## New Hardware Used
 
