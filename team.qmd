@@ -26,7 +26,7 @@ Emily Ing is a junior engineering major at Harvey Mudd College who is interested
 ::: {.team-member}
 <div class="member-name">Rebecca Kong</div>
 
-![](images/rebecca_headshot.jpg){.profile-img}
+![](images/headshot_rk.png){.profile-img}
 
 ::: {.social-links}
 [LinkedIn](https://www.linkedin.com/in/rebecca-kong-b35383304/) |
