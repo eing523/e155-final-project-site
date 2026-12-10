@@ -6,6 +6,9 @@ title: "MCU Design"
 
 The MCU manages the game logic of the two-player maze. It reads the player's joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.
 
+## Schematics
+
+
 ### Game Logic
 
 ## Joystick module
@@ -36,10 +39,18 @@ When the players complete the maze, a "YOU WIN" message is displayed on the VGA 
 
 The player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.
 
-## Wall physics logic
+## Maze module
+This module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.
+
+## Wall physics module
 
 
 
+## Tick module
+
+
+
+## ADC 
 
 ## SPI
 

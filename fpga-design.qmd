@@ -9,6 +9,7 @@ The FPGA is responsible for the VGA display logic.
 ## Block Diagrams
 
 
+## Schematics
 
 ## VGA Timing
 
