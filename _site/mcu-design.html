@@ -136,7 +136,17 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#inputs-and-game-flow" id="toc-inputs-and-game-flow" class="nav-link" data-scroll-target="#inputs-and-game-flow">Inputs and Game Flow</a></li>
+  <li><a href="#schematics" id="toc-schematics" class="nav-link" data-scroll-target="#schematics">Schematics</a>
+  <ul class="collapse">
+  <li><a href="#game-logic" id="toc-game-logic" class="nav-link" data-scroll-target="#game-logic">Game Logic</a></li>
+  </ul></li>
+  <li><a href="#joystick-module" id="toc-joystick-module" class="nav-link" data-scroll-target="#joystick-module">Joystick module</a></li>
+  <li><a href="#countdown-module" id="toc-countdown-module" class="nav-link" data-scroll-target="#countdown-module">Countdown module</a></li>
+  <li><a href="#game-end-module" id="toc-game-end-module" class="nav-link" data-scroll-target="#game-end-module">Game end module</a></li>
+  <li><a href="#maze-module" id="toc-maze-module" class="nav-link" data-scroll-target="#maze-module">Maze module</a></li>
+  <li><a href="#wall-physics-module" id="toc-wall-physics-module" class="nav-link" data-scroll-target="#wall-physics-module">Wall physics module</a></li>
+  <li><a href="#tick-module" id="toc-tick-module" class="nav-link" data-scroll-target="#tick-module">Tick module</a></li>
+  <li><a href="#adc" id="toc-adc" class="nav-link" data-scroll-target="#adc">ADC</a></li>
   <li><a href="#spi" id="toc-spi" class="nav-link" data-scroll-target="#spi">SPI</a></li>
   </ul>
 </nav>
@@ -167,11 +177,44 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.</p>
 </section>
-<section id="inputs-and-game-flow" class="level2">
-<h2 class="anchored" data-anchor-id="inputs-and-game-flow">Inputs and Game Flow</h2>
-<ul>
-<li>XYZ</li>
-</ul>
+<section id="schematics" class="level2">
+<h2 class="anchored" data-anchor-id="schematics">Schematics</h2>
+<section id="game-logic" class="level3">
+<h3 class="anchored" data-anchor-id="game-logic">Game Logic</h3>
+</section>
+</section>
+<section id="joystick-module" class="level2">
+<h2 class="anchored" data-anchor-id="joystick-module">Joystick module</h2>
+<p>The joystick module contains the logic for x and y axis movement for the two joysticks, respectively.</p>
+<p>The design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.</p>
+<p>There is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.</p>
+<p>A helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.</p>
+<p>There is also logic for updating the position of the sprite based on the analog input from the joystick.</p>
+<p>Logic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.</p>
+</section>
+<section id="countdown-module" class="level2">
+<h2 class="anchored" data-anchor-id="countdown-module">Countdown module</h2>
+<p>The countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.</p>
+<p>When the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.</p>
+</section>
+<section id="game-end-module" class="level2">
+<h2 class="anchored" data-anchor-id="game-end-module">Game end module</h2>
+<p>The game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.</p>
+<p>When the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.</p>
+<p>The player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.</p>
+</section>
+<section id="maze-module" class="level2">
+<h2 class="anchored" data-anchor-id="maze-module">Maze module</h2>
+<p>This module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.</p>
+</section>
+<section id="wall-physics-module" class="level2">
+<h2 class="anchored" data-anchor-id="wall-physics-module">Wall physics module</h2>
+</section>
+<section id="tick-module" class="level2">
+<h2 class="anchored" data-anchor-id="tick-module">Tick module</h2>
+</section>
+<section id="adc" class="level2">
+<h2 class="anchored" data-anchor-id="adc">ADC</h2>
 </section>
 <section id="spi" class="level2">
 <h2 class="anchored" data-anchor-id="spi">SPI</h2>
@@ -254,7 +297,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/eing523\.github\.io\/e155-final-project-site\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

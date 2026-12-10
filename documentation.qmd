@@ -3,9 +3,7 @@ title: "Documentation"
 ---
 
 ## Hardware Overview
-ddd
-
-Github repository link: [insert link]
+The Github repository link is found [here](https://github.com/rlxkong/E155-Final-Project).
 
 note: make sure to have a README in the repo
 
@@ -20,7 +18,23 @@ ddd
 
 ## Bill of Materials
 
-Add the project schematic, source-code link, and bill of materials here.
+
+|             Name                    | Supplier  |            Quantity            |                Price (including tax + shipping)           |
+|:-----------------------------------:|:---------:|:------------------:|:------------------------------:|:------------------------------------:|
+| 2-axis analog thumb joystick module | Amazon    | x1                             | $4.85                                                   |
+| DE-15 (VGA) female connector        | Amazon    | x1                             | $9.92                                                      |
+| VGA Display                         | HMC Stockroom          | x1                             | $0                            |
+| STM32L432KC Microcontroller         | STMicroelectronics | x1                             | E155 teaching team                   |
+| UPDuino v3.1 ICE40 UP5K FPGA        | tinyVision.ai      | x1                             | E155 teaching team                   |
+|                                     |         | Total                          | $19.62                 |
+
+The following links are provided for reference to the hardware used in this project:
+
+[2-axis analog thumb joystick module purchase link](https://www.amazon.com/dp/B0DSZ9D9WH?lv=shuf&psc=1&keywords=analog+joystick&dib_tag=se&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&dib=eyJ2IjoiMSJ9.budBdlbTMzJjCmENQYw9f4Bn4jtJt_4a62McaeAxyBxWLOo5rKVRJ40i_PAIflMV2thZATz8HiYEWsYUd5l0klVLlwUuO2Zegii0ya7xpY3L4FP0Z9NYX_Th3mo_F4dNKHFu3XunYIsYESaWcVv8ggMP4Qy8xpR6XASFAaApz2YsbmAbAP7xkuuZ-1HxMOy5G254OAW4Ls8Bb4GotXDjT5AjefwOj0B7J1V44K5rjuQePLNxbFtOfC6PjuWLZPwukiazpmWjgFAfkzbgg5SGN5_-_Q-ch9jVrMGXPD4DL1Q.rXXocoC4zSR04v7Hx7P2ctI_4VakJPqJ63Kbmvo884w&qid=1792983991&sr=8-1-spons&channelId=500&plpRedirect=mhFallback)
+
+[2-axis analog thumb joystick module datasheet](https://manuals.plus/m/062a9dfbb4b1afe5886d605e4bc25d0a469c4cdd3e7c28dd77b39e6a0b75c8c3.pdf)
+
+[DE-15 (VGA) female connector purchase link](https://www.amazon.com/dp/B099928K5Z?lv=shuf&crid=2CZ55RWYHD3GB&keywords=DE-15+%28VGA%29+female+connector%2Fbreakout&sprefix=de-15+vga+female+connector%2Fbreakout%2Caps%2C213&dib_tag=se&dib=eyJ2IjoiMSJ9.BmmNkAkM-O5s4OV3VS1Lcv5wuY2SMgogiFB9SYynaeGghGb1YENsWZrc08Z_K4CMfSMSyEBfq6_TyEDFmBGgb8fkse30QQuDCfkg_YBUe6mO-6Uz0nwe1IaF2Fk9pJWHWF3b3Henr2kQK92sPMBfjucRbuJ-RyJAEjIg-N6i9dboyyrA6eImquOLA_KTXlPWqInf9uljYbgMi2_k4-rwU8AQwCe96j0mkTutLP_92M4.o-4P4yKvBNq_vDrlOpi9A07pb8bejyodL1YLX0Hv_zw&qid=1792989480&sr=8-2&channelId=500&plpRedirect=mhFallback)
 
 ## References
 XYZ
