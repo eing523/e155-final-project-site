@@ -8,13 +8,18 @@ The Github repository link is found [here](https://github.com/rlxkong/E155-Final
 note: make sure to have a README in the repo
 
 
-## FPGA VGA Display
+## FPGA - VGA Display
 
-ddd
+To display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to [insert link here](), the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.
 
-## MCU Game Logic
+To view more information about the VGA display in depth, see the [FPGA Design](fpga-design.qmd) page.
 
-ddd
+## MCU - Game Logic
+
+The game logic involves reading the player's joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.
+
+To view more information about the game logic in depth, see the [MCU Design](mcu-design.qmd) page.
+
 
 ## Bill of Materials
 

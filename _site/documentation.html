@@ -136,8 +136,8 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#hardware-overview" id="toc-hardware-overview" class="nav-link active" data-scroll-target="#hardware-overview">Hardware Overview</a></li>
-  <li><a href="#fpga-vga-display" id="toc-fpga-vga-display" class="nav-link" data-scroll-target="#fpga-vga-display">FPGA VGA Display</a></li>
-  <li><a href="#mcu-game-logic" id="toc-mcu-game-logic" class="nav-link" data-scroll-target="#mcu-game-logic">MCU Game Logic</a></li>
+  <li><a href="#fpga---vga-display" id="toc-fpga---vga-display" class="nav-link" data-scroll-target="#fpga---vga-display">FPGA - VGA Display</a></li>
+  <li><a href="#mcu---game-logic" id="toc-mcu---game-logic" class="nav-link" data-scroll-target="#mcu---game-logic">MCU - Game Logic</a></li>
   <li><a href="#bill-of-materials" id="toc-bill-of-materials" class="nav-link" data-scroll-target="#bill-of-materials">Bill of Materials</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -170,13 +170,15 @@ ul.task-list li input[type="checkbox"] {
 <p>The Github repository link is found <a href="https://github.com/rlxkong/E155-Final-Project">here</a>.</p>
 <p>note: make sure to have a README in the repo</p>
 </section>
-<section id="fpga-vga-display" class="level2">
-<h2 class="anchored" data-anchor-id="fpga-vga-display">FPGA VGA Display</h2>
-<p>ddd</p>
+<section id="fpga---vga-display" class="level2">
+<h2 class="anchored" data-anchor-id="fpga---vga-display">FPGA - VGA Display</h2>
+<p>To display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to <a href="">insert link here</a>, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.</p>
+<p>To view more information about the VGA display in depth, see the <a href="./fpga-design.html">FPGA Design</a> page.</p>
 </section>
-<section id="mcu-game-logic" class="level2">
-<h2 class="anchored" data-anchor-id="mcu-game-logic">MCU Game Logic</h2>
-<p>ddd</p>
+<section id="mcu---game-logic" class="level2">
+<h2 class="anchored" data-anchor-id="mcu---game-logic">MCU - Game Logic</h2>
+<p>The game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.</p>
+<p>To view more information about the game logic in depth, see the <a href="./mcu-design.html">MCU Design</a> page.</p>
 </section>
 <section id="bill-of-materials" class="level2">
 <h2 class="anchored" data-anchor-id="bill-of-materials">Bill of Materials</h2>

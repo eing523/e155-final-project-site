@@ -6,8 +6,35 @@ title: "FPGA Design"
 
 The FPGA is responsible for the VGA display logic.
 
-## Block Diagrams
+### Block Diagrams
 
+::: {.callout-note collapse="true"}
+## Top level block diagram
+![](images/vga_top.jpg)
+
+Figure 1: Block diagram of the top level module.
+:::
+
+::: {.callout-note collapse="true"}
+## Renderer block diagram
+![](images/vga_renderer.jpg)
+
+Figure 2: Block diagram of the renderer module.
+:::
+
+::: {.callout-note collapse="true"}
+## Countdown block diagram
+![](images/vga_countdown.jpg)
+
+Figure 3: Block diagram of the countdown module.
+:::
+
+::: {.callout-note collapse="true"}
+## SPI block diagram
+![](images/fpga_spi_top.jpg)
+
+Figure 4: Block diagram of the SPI module.
+:::
 
 ## Schematics
 

@@ -11,21 +11,21 @@
     "href": "mcu-design.html",
     "title": "MCU Design",
     "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.\n\n\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit."
   },
   {
     "objectID": "mcu-design.html#overview",
     "href": "mcu-design.html#overview",
     "title": "MCU Design",
     "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.\n\n\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit."
   },
   {
     "objectID": "mcu-design.html#schematics",
     "href": "mcu-design.html#schematics",
     "title": "MCU Design",
     "section": "Schematics",
-    "text": "Schematics\n\nGame Logic"
+    "text": "Schematics\n\n\n\n\n\n\nNoteKeypad Schematic\n\n\n\n\n\n\nFigure 5: Schematic of the physical circuit.\n\n\n\n\nGame Logic"
   },
   {
     "objectID": "mcu-design.html#joystick-module",
@@ -88,21 +88,21 @@
     "href": "fpga-design.html",
     "title": "FPGA Design",
     "section": "",
-    "text": "The FPGA is responsible for the VGA display logic."
+    "text": "The FPGA is responsible for the VGA display logic.\n\n\n\n\n\n\n\n\nNoteTop level block diagram\n\n\n\n\n\n\nFigure 1: Block diagram of the top level module.\n\n\n\n\n\n\n\n\n\nNoteRenderer block diagram\n\n\n\n\n\n\nFigure 2: Block diagram of the renderer module.\n\n\n\n\n\n\n\n\n\nNoteCountdown block diagram\n\n\n\n\n\n\nFigure 3: Block diagram of the countdown module.\n\n\n\n\n\n\n\n\n\nNoteSPI block diagram\n\n\n\n\n\n\nFigure 4: Block diagram of the SPI module."
   },
   {
     "objectID": "fpga-design.html#overview",
     "href": "fpga-design.html#overview",
     "title": "FPGA Design",
     "section": "",
-    "text": "The FPGA is responsible for the VGA display logic."
+    "text": "The FPGA is responsible for the VGA display logic.\n\n\n\n\n\n\n\n\nNoteTop level block diagram\n\n\n\n\n\n\nFigure 1: Block diagram of the top level module.\n\n\n\n\n\n\n\n\n\nNoteRenderer block diagram\n\n\n\n\n\n\nFigure 2: Block diagram of the renderer module.\n\n\n\n\n\n\n\n\n\nNoteCountdown block diagram\n\n\n\n\n\n\nFigure 3: Block diagram of the countdown module.\n\n\n\n\n\n\n\n\n\nNoteSPI block diagram\n\n\n\n\n\n\nFigure 4: Block diagram of the SPI module."
   },
   {
     "objectID": "fpga-design.html#block-diagrams",
     "href": "fpga-design.html#block-diagrams",
     "title": "FPGA Design",
     "section": "Block Diagrams",
-    "text": "Block Diagrams"
+    "text": "Block Diagrams\n\n\n\n\n\n\nNoteTop level block diagram\n\n\n\n\n\n\nFigure 5: Schematic of the physical circuit."
   },
   {
     "objectID": "fpga-design.html#schematics",
@@ -137,7 +137,7 @@
     "href": "documentation.html#fpga-vga-display",
     "title": "Documentation",
     "section": "FPGA VGA Display",
-    "text": "FPGA VGA Display\nddd"
+    "text": "FPGA VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to insert link here, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nXYZ"
   },
   {
     "objectID": "documentation.html#mcu-game-logic",
@@ -243,5 +243,19 @@
     "title": "Results",
     "section": "Quantitative Results (where applicable)",
     "text": "Quantitative Results (where applicable)"
+  },
+  {
+    "objectID": "documentation.html#fpga---vga-display",
+    "href": "documentation.html#fpga---vga-display",
+    "title": "Documentation",
+    "section": "FPGA - VGA Display",
+    "text": "FPGA - VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to insert link here, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nTo view more information about the VGA display in depth, see the FPGA Design page."
+  },
+  {
+    "objectID": "documentation.html#mcu---game-logic",
+    "href": "documentation.html#mcu---game-logic",
+    "title": "Documentation",
+    "section": "MCU - Game Logic",
+    "text": "MCU - Game Logic\nThe game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.\nTo view more information about the game logic in depth, see the MCU Design page."
   }
 ]
