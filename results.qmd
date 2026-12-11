@@ -4,14 +4,17 @@ title: "Results"
 
 ## Project Demonstration
 
-Add a video here.
-videos should be titled <LastName1>_<LastName2>_<VideoName> to clearly identify your videos in the folder.
+{{< video https://youtu.be/9DAHq43aFho width="640" height="480" >}}
 
-Use the storytelling worksheet to help plan and structure your video:
-https://hmc-e155.github.io/project/storytelling-worksheet.html
-
-also add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable
+Note: The aliasing seen in the video is not on the VGA monitor and only occurs when viewing the VGA monitor through a phone screen since the VGA display is refreshing at 60Hz and the phone is recording at a lower frequency.
 
 ## Project Photos
 
-XYZ
+![](images/win.jpeg)
+Figure 1: The screen that appears when you win the maze game.
+
+![](images/lose.jpeg)
+Figure 2: The screen that appears when you lose the maze game.
+
+![](images/maze.jpeg)
+Figure 3: The maze layout.

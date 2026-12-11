@@ -13,7 +13,9 @@ The team enjoys playing multiplayer games with their friends, and this was a big
 
 ## Project Demo
 
-Add your project demonstration video here when it is ready to share.
+{{< video https://youtu.be/9DAHq43aFho width="640" height="480" >}}
+
+Note: The aliasing seen in the video is not on the VGA monitor and only occurs when viewing the VGA monitor through a phone screen since the VGA display is refreshing at 60Hz and the phone is recording at a lower frequency.
 
 ## New Hardware Used
 

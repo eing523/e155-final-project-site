@@ -179,7 +179,7 @@
     "href": "index.html#project-demo",
     "title": "Two-Player Maze Game",
     "section": "Project Demo",
-    "text": "Project Demo\nAdd your project demonstration video here when it is ready to share."
+    "text": "Project Demo\n\nNote: The aliasing seen in the video is not on the VGA monitor and only occurs when viewing the VGA monitor through a phone screen since the VGA display is refreshing at 60Hz and the phone is recording at a lower frequency."
   },
   {
     "objectID": "index.html#new-hardware-used",
@@ -200,20 +200,20 @@
     "href": "results.html",
     "title": "Results",
     "section": "",
-    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable"
+    "text": "Note: The aliasing seen in the video is not on the VGA monitor and only occurs when viewing the VGA monitor through a phone screen since the VGA display is refreshing at 60Hz and the phone is recording at a lower frequency."
   },
   {
     "objectID": "results.html#project-demonstration",
     "href": "results.html#project-demonstration",
     "title": "Results",
     "section": "",
-    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable"
+    "text": "Note: The aliasing seen in the video is not on the VGA monitor and only occurs when viewing the VGA monitor through a phone screen since the VGA display is refreshing at 60Hz and the phone is recording at a lower frequency."
   },
   {
     "objectID": "results.html#project-photos",
     "href": "results.html#project-photos",
     "title": "Results",
     "section": "Project Photos",
-    "text": "Project Photos\nXYZ"
+    "text": "Project Photos\n Figure 1: The screen that appears when you win the maze game.\n Figure 2: The screen that appears when you lose the maze game.\n Figure 3: The maze layout."
   }
 ]
