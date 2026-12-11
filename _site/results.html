@@ -136,9 +136,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#project-demonstration" id="toc-project-demonstration" class="nav-link active" data-scroll-target="#project-demonstration">Project Demonstration</a></li>
-  <li><a href="#verification" id="toc-verification" class="nav-link" data-scroll-target="#verification">Verification</a></li>
-  <li><a href="#project-development" id="toc-project-development" class="nav-link" data-scroll-target="#project-development">Project Development</a></li>
-  <li><a href="#quantitative-results-where-applicable" id="toc-quantitative-results-where-applicable" class="nav-link" data-scroll-target="#quantitative-results-where-applicable">Quantitative Results (where applicable)</a></li>
+  <li><a href="#project-photos" id="toc-project-photos" class="nav-link" data-scroll-target="#project-photos">Project Photos</a></li>
   </ul>
 </nav>
     </div>
@@ -168,23 +166,11 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="project-demonstration">Project Demonstration</h2>
 <p>Add a video here. videos should be titled <lastname1><em><lastname2></lastname2></em><videoname> to clearly identify your videos in the folder.</videoname></lastname1></p>
 <p>Use the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html</p>
-<p>also add photos!</p>
+<p>also add photos! + ANY quantitative results you have (e.g.&nbsp;timing, power, etc.) in this section if applicable</p>
 </section>
-<section id="verification" class="level2">
-<h2 class="anchored" data-anchor-id="verification">Verification</h2>
-<p>The system can be checked at both the module and hardware levels:</p>
-<ul>
-<li>Confirm that VGA synchronization and the active display region follow the intended timing.</li>
-<li>Verify that SPI messages update reel outcomes and credit displays.</li>
-<li>XYZ</li>
-</ul>
-</section>
-<section id="project-development" class="level2">
-<h2 class="anchored" data-anchor-id="project-development">Project Development</h2>
-<p>Add photos of the completed hardware, development milestones, and any quantitative results here.</p>
-</section>
-<section id="quantitative-results-where-applicable" class="level2">
-<h2 class="anchored" data-anchor-id="quantitative-results-where-applicable">Quantitative Results (where applicable)</h2>
+<section id="project-photos" class="level2">
+<h2 class="anchored" data-anchor-id="project-photos">Project Photos</h2>
+<p>XYZ</p>
 
 
 </section>
@@ -263,7 +249,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/eing523\.github\.io\/e155-final-project-site\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

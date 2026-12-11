@@ -8,9 +8,8 @@ This project aims to create a two-player maze game such that one player has cont
 
 The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA.
 
-
 ## Project Motivation
-XYZ
+The team enjoys playing multiplayer games with their friends, and this was a big part of their childhood growing up. Taking inspiration from this, the team wanted to make a game that was multiplayer and involved communication, and decided to make this two-player maze game that forces you to talk to your teammate in order to finish the maze.
 
 ## Project Demo
 

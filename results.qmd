@@ -10,20 +10,8 @@ videos should be titled <LastName1>_<LastName2>_<VideoName> to clearly identify 
 Use the storytelling worksheet to help plan and structure your video:
 https://hmc-e155.github.io/project/storytelling-worksheet.html
 
-also add photos!
+also add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable
 
-## Verification
+## Project Photos
 
-The system can be checked at both the module and hardware levels:
-
-- Confirm that VGA synchronization and the active display region follow the
-  intended timing.
-- Verify that SPI messages update reel outcomes and credit displays.
-- XYZ
-
-## Project Development
-
-Add photos of the completed hardware, development milestones, and any
-quantitative results here.
-
-## Quantitative Results (where applicable)
+XYZ

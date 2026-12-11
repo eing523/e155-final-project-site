@@ -139,16 +139,17 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#game-logic" id="toc-game-logic" class="nav-link" data-scroll-target="#game-logic">Game Logic</a>
   <ul class="collapse">
   <li><a href="#joystick-module" id="toc-joystick-module" class="nav-link" data-scroll-target="#joystick-module">Joystick module</a></li>
+  <li><a href="#buttons-module" id="toc-buttons-module" class="nav-link" data-scroll-target="#buttons-module">Buttons module</a></li>
   <li><a href="#countdown-module" id="toc-countdown-module" class="nav-link" data-scroll-target="#countdown-module">Countdown module</a></li>
   <li><a href="#game-end-module" id="toc-game-end-module" class="nav-link" data-scroll-target="#game-end-module">Game end module</a></li>
   <li><a href="#maze-module" id="toc-maze-module" class="nav-link" data-scroll-target="#maze-module">Maze module</a></li>
   <li><a href="#wall-physics-module" id="toc-wall-physics-module" class="nav-link" data-scroll-target="#wall-physics-module">Wall physics module</a></li>
   <li><a href="#tick-module" id="toc-tick-module" class="nav-link" data-scroll-target="#tick-module">Tick module</a></li>
-  <li><a href="#adc" id="toc-adc" class="nav-link" data-scroll-target="#adc">ADC</a></li>
-  <li><a href="#spi" id="toc-spi" class="nav-link" data-scroll-target="#spi">SPI</a></li>
+  <li><a href="#adc-module" id="toc-adc-module" class="nav-link" data-scroll-target="#adc-module">ADC module</a></li>
+  <li><a href="#spi-module" id="toc-spi-module" class="nav-link" data-scroll-target="#spi-module">SPI module</a></li>
+  <li><a href="#fpga-module" id="toc-fpga-module" class="nav-link" data-scroll-target="#fpga-module">FPGA module</a></li>
   </ul></li>
   <li><a href="#schematics" id="toc-schematics" class="nav-link" data-scroll-target="#schematics">Schematics</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   </ul>
 </nav>
     </div>
@@ -176,7 +177,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.</p>
+<p>The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI.</p>
 </section>
 <section id="game-logic" class="level2">
 <h2 class="anchored" data-anchor-id="game-logic">Game Logic</h2>
@@ -189,6 +190,10 @@ ul.task-list li input[type="checkbox"] {
 <p>There is also logic for updating the position of the sprite based on the analog input from the joystick.</p>
 <p>Logic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.</p>
 </section>
+<section id="buttons-module" class="level3">
+<h3 class="anchored" data-anchor-id="buttons-module">Buttons module</h3>
+<p>This module initializes the peripherals for the buttons on the joysticks in order to enable their usage.</p>
+</section>
 <section id="countdown-module" class="level3">
 <h3 class="anchored" data-anchor-id="countdown-module">Countdown module</h3>
 <p>The countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.</p>
@@ -198,7 +203,7 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="game-end-module">Game end module</h3>
 <p>The game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.</p>
 <p>When the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.</p>
-<p>The player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.</p>
+<p>The player cannot move their sprite after the game ends until they press the joystick down. This will cause the game to proceed either to the next maze or to restart the current one, depending on if the players won or lost respectively.</p>
 </section>
 <section id="maze-module" class="level3">
 <h3 class="anchored" data-anchor-id="maze-module">Maze module</h3>
@@ -206,16 +211,23 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="wall-physics-module" class="level3">
 <h3 class="anchored" data-anchor-id="wall-physics-module">Wall physics module</h3>
+<p>This module makes sure that the sprite doesn’t glitch through the walls of the maze. It contains logic for preventing the sprite from leaving the screen, finding where the sprite hits the wall, and contains logic to stop the sprite from going through the wall.</p>
 </section>
 <section id="tick-module" class="level3">
 <h3 class="anchored" data-anchor-id="tick-module">Tick module</h3>
+<p>This module is used to make sure that the game logic runs at 60 Hz such that it matches the refresh rate of the VGA display. This is important because if the game logic runs at a different rate than the VGA display, it can cause glitches in the game. TIM6 and interrupts are utilized in order to make this happen.</p>
 </section>
-<section id="adc" class="level3">
-<h3 class="anchored" data-anchor-id="adc">ADC</h3>
+<section id="adc-module" class="level3">
+<h3 class="anchored" data-anchor-id="adc-module">ADC module</h3>
+<p>This module is used to initialize and read the ADC logic. Appropriate peripherals were used in order to initialize the ADC logic and read the analog input from the joysticks. The ADC logic is used to read the analog input from the joysticks and convert it to a digital value that can be used by the game logic.</p>
 </section>
-<section id="spi" class="level3">
-<h3 class="anchored" data-anchor-id="spi">SPI</h3>
-<p>XYZ</p>
+<section id="spi-module" class="level3">
+<h3 class="anchored" data-anchor-id="spi-module">SPI module</h3>
+<p>This module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file spi_receiver.sv.</p>
+</section>
+<section id="fpga-module" class="level3">
+<h3 class="anchored" data-anchor-id="fpga-module">FPGA module</h3>
+<p>This module builds the packets from the MCU and sends them over to the FPGA with the SPI driver. It does this by converting binary values to decimal, loading the maze into the FPGA, and sending the game state to the FPGA.</p>
 </section>
 </section>
 <section id="schematics" class="level2">
@@ -237,9 +249,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-</section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>Figure 1 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.</p>
 
 
 </section>
@@ -318,7 +328,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/eing523\.github\.io\/e155-final-project-site\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

@@ -4,7 +4,7 @@ title: "MCU Design"
 
 ## Overview
 
-The MCU manages the game logic of the two-player maze. It reads the player's joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI.
+The MCU manages the game logic of the two-player maze. It reads the player's joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI.
 
 ## Game Logic
 
@@ -22,6 +22,10 @@ There is also logic for updating the position of the sprite based on the analog 
 
 Logic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.
 
+### Buttons module
+
+This module initializes the peripherals for the buttons on the joysticks in order to enable their usage.
+
 ### Countdown module
 
 The countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.
@@ -34,24 +38,29 @@ The game end module contains the logic for determining when the game is over. Th
 
 When the players complete the maze, a "YOU WIN" message is displayed on the VGA display. When the countdown timer reaches 0, a "YOU LOSE" message is displayed on the VGA display.
 
-The player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.
+The player cannot move their sprite after the game ends until they press the joystick down. This will cause the game to proceed either to the next maze or to restart the current one, depending on if the players won or lost respectively.
 
 ### Maze module
 This module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.
 
 ### Wall physics module
 
-
+This module makes sure that the sprite doesn't glitch through the walls of the maze. It contains logic for preventing the sprite from leaving the screen, finding where the sprite hits the wall, and contains logic to stop the sprite from going through the wall.
 
 ### Tick module
 
+This module is used to make sure that the game logic runs at 60 Hz such that it matches the refresh rate of the VGA display. This is important because if the game logic runs at a different rate than the VGA display, it can cause glitches in the game. TIM6 and interrupts are utilized in order to make this happen.
 
+### ADC module
 
-### ADC 
+This module is used to initialize and read the ADC logic. Appropriate peripherals were used in order to initialize the ADC logic and read the analog input from the joysticks. The ADC logic is used to read the analog input from the joysticks and convert it to a digital value that can be used by the game logic.
 
-### SPI
+### SPI module
 
-XYZ
+This module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file spi_receiver.sv.
+
+### FPGA module
+This module builds the packets from the MCU and sends them over to the FPGA with the SPI driver. It does this by converting binary values to decimal, loading the maze into the FPGA, and sending the game state to the FPGA.
 
 ## Schematics
 
@@ -62,4 +71,4 @@ XYZ
 Figure 1: Schematic of the physical circuit.
 :::
 
-## Results
+Figure 1 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.

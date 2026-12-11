@@ -46,7 +46,8 @@ Figure 4: Block diagram of the SPI module.
 :::
 
 ## Schematics
-xyz
+
+The schematic involving the entire system is illustrated in the [MCU Design](mcu-design.qmd) Schematics section.
 
 ## Results
 ### Testbench Results
