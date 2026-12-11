@@ -168,7 +168,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="project-abstract" class="level2">
 <h2 class="anchored" data-anchor-id="project-abstract">Project Abstract</h2>
 <p>This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The players will control these axes through two separate joysticks. The goal is to finish the maze before the countdown timer reaches 0.</p>
-<p>The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA.</p>
+<p>The game uses an FPGA to display the game onto a VGA monitor and uses the MCU to perform game logic. The MCU then sends this information to the FPGA through SPI.</p>
 </section>
 <section id="project-motivation" class="level2">
 <h2 class="anchored" data-anchor-id="project-motivation">Project Motivation</h2>
@@ -180,7 +180,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="new-hardware-used" class="level2">
 <h2 class="anchored" data-anchor-id="new-hardware-used">New Hardware Used</h2>
-<p>The team used a 2-axis analog thumb joystick module so the user can control the sprite’s movement in both the x and y directions. The team also used a VGA display to display the entire game.</p>
+<p>The team used a 2-axis analog thumb joystick module to take in user inputs (movement in the x- and y-directions). This input was read by the MCU which sampling through ADC. The team also used a VGA monitor to display the game through a DE-15, a VGA female connector.</p>
 </section>
 <section id="acknowledgements" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
@@ -264,7 +264,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/eing523\.github\.io\/e155-final-project-site\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

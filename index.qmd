@@ -6,7 +6,7 @@ title: "Two-Player Maze Game"
 
 This project aims to create a two-player maze game such that one player has control over the x-axis movement and the other has control over the y-axis movement. The players will control these axes through two separate joysticks. The goal is to finish the maze before the countdown timer reaches 0.
 
-The game uses a VGA display to display the entire game and uses the MCU to store game logic and send it over to the FPGA.
+The game uses an FPGA to display the game onto a VGA monitor and uses the MCU to perform game logic. The MCU then sends this information to the FPGA through SPI.
 
 ## Project Motivation
 The team enjoys playing multiplayer games with their friends, and this was a big part of their childhood growing up. Taking inspiration from this, the team wanted to make a game that was multiplayer and involved communication, and decided to make this two-player maze game that forces you to talk to your teammate in order to finish the maze.
@@ -17,7 +17,7 @@ Add your project demonstration video here when it is ready to share.
 
 ## New Hardware Used
 
-The team used a 2-axis analog thumb joystick module so the user can control the sprite's movement in both the x and y directions. The team also used a VGA display to display the entire game.
+The team used a 2-axis analog thumb joystick module to take in user inputs (movement in the x- and y-directions). This input was read by the MCU which sampling through ADC. The team also used a VGA monitor to display the game through a DE-15, a VGA female connector.
 
 ## Acknowledgements
 

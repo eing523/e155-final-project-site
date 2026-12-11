@@ -1,1 +1,1 @@
-{"entries":[],"headings":["overview","vga-timing","module-1","module-2","block-diagrams","schematics","results","testbench-results","oscilloscope-traces"]}
+{"entries":[],"headings":["overview","top-level-block-diagram","vga-timing","horizontal-timing-hsync","vertical-timing-vsync","spi-receiver-and-packet-parsing","maze-memory","rendering","schematics","results","testbench-results","oscilloscope-traces"]}
