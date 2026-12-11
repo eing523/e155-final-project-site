@@ -179,7 +179,7 @@
     "href": "index.html#project-demo",
     "title": "Two-Player Maze Game",
     "section": "Project Demo",
-    "text": "Project Demo\nAdd your project demonstration video here when it is ready to share."
+    "text": "Project Demo"
   },
   {
     "objectID": "index.html#new-hardware-used",
@@ -196,24 +196,10 @@
     "text": "Acknowledgements\nThe team would like to first thank Prof Brake and Prof Spencer for all the guidance and support provided throughout the project and the class. The labs proved valuable in helping build the necessary skills and knowledge to complete this project successfully.\nThe team would also like to thank their peers for providing feedback and support throughout the project. The days in the lab working alongside other teams was a great motivation in helping the team stay focused and committed to the project."
   },
   {
-    "objectID": "results.html",
-    "href": "results.html",
-    "title": "Results",
-    "section": "",
-    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable"
-  },
-  {
-    "objectID": "results.html#project-demonstration",
-    "href": "results.html#project-demonstration",
-    "title": "Results",
-    "section": "",
-    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable"
-  },
-  {
     "objectID": "results.html#project-photos",
     "href": "results.html#project-photos",
     "title": "Results",
     "section": "Project Photos",
-    "text": "Project Photos\nXYZ"
+    "text": "Project Photos\n Figure 1: The screen that appears when you win the maze game.\n Figure 2: The screen that appears when you lose the maze game."
   }
 ]
