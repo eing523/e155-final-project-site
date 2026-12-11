@@ -135,13 +135,14 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#vga-timing" id="toc-vga-timing" class="nav-link" data-scroll-target="#vga-timing">VGA Timing</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
   <ul class="collapse">
-  <li><a href="#module-1" id="toc-module-1" class="nav-link" data-scroll-target="#module-1">Module 1</a></li>
-  <li><a href="#module-2" id="toc-module-2" class="nav-link" data-scroll-target="#module-2">Module 2</a></li>
+  <li><a href="#top-level-block-diagram" id="toc-top-level-block-diagram" class="nav-link" data-scroll-target="#top-level-block-diagram">Top Level Block Diagram</a></li>
   </ul></li>
-  <li><a href="#block-diagrams" id="toc-block-diagrams" class="nav-link" data-scroll-target="#block-diagrams">Block Diagrams</a></li>
+  <li><a href="#vga-timing" id="toc-vga-timing" class="nav-link" data-scroll-target="#vga-timing">VGA Timing</a></li>
+  <li><a href="#spi-receiver-and-packet-parsing" id="toc-spi-receiver-and-packet-parsing" class="nav-link" data-scroll-target="#spi-receiver-and-packet-parsing">SPI Receiver and Packet Parsing</a></li>
+  <li><a href="#maze-memory" id="toc-maze-memory" class="nav-link" data-scroll-target="#maze-memory">Maze Memory</a></li>
+  <li><a href="#rendering" id="toc-rendering" class="nav-link" data-scroll-target="#rendering">Rendering</a></li>
   <li><a href="#schematics" id="toc-schematics" class="nav-link" data-scroll-target="#schematics">Schematics</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
   <ul class="collapse">
@@ -175,88 +176,100 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The FPGA is responsible for the VGA display logic.</p>
+<p>The FPGA is responsible for the VGA display logic. A VGA controller, clocked by the FPGA’s PLL, generates the hsync and vsync signals and drives the RGB outputs. The FPGA receives a pre-generated maze from the MCU over SPI and stores it in EBR blocks, where the renderer fetches it for display. The FPGA also continuously updates on-screen sprites, such as the player and the timer.</p>
+<section id="top-level-block-diagram" class="level3">
+<h3 class="anchored" data-anchor-id="top-level-block-diagram">Top Level Block Diagram</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/vga_top.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 1: Block diagram of the top level module.</figcaption>
+</figure>
+</div>
+</section>
 </section>
 <section id="vga-timing" class="level2">
 <h2 class="anchored" data-anchor-id="vga-timing">VGA Timing</h2>
-<p>The VGA produces a 640 × 480 image.</p>
-<section id="module-1" class="level3">
-<h3 class="anchored" data-anchor-id="module-1">Module 1</h3>
+<p>VGA draws an image one pixel at a time, scanning each row from left to right, and the rows from top to bottom. The FPGA handles the timing logic through sending two timing signals, hsync and vsync, to mark the end of each row and frame. Our design uses a 640 x 480 resolution at 60Hz.</p>
+<p>A standard monitor has 800 x 525 pixel clocks per a frame, in which only 640 x 480 pixels are visible, the rest is blanking time used for timing. In order to operate at a 60Hz refresh rate, a pixel clock of around 25.2 MHz is needed. We generated this pixel clock with the iCE40’s PLL from the UPduino’s 12 MHz crystal. The PLL is instantiated in <code>clk_divider.sc</code>. That gave us a refresh rate of around 59.8Hz, which was close enough to 60Hz to provide a stable output.</p>
+<section id="horizontal-timing-hsync" class="level4">
+<h4 class="anchored" data-anchor-id="horizontal-timing-hsync">Horizontal Timing (hsync)</h4>
+<p>The hsync sends an active low signal to indicate the end of each row. Each line is 800 pixels, which are divided into four parts:</p>
+<ul>
+<li>Display: 640 px</li>
+<li>Front porch: 16 px</li>
+<li>Hsync pulse: 96 px</li>
+<li>Back porch: 48 px</li>
+</ul>
 </section>
-<section id="module-2" class="level3">
-<h3 class="anchored" data-anchor-id="module-2">Module 2</h3>
+<section id="vertical-timing-vsync" class="level4">
+<h4 class="anchored" data-anchor-id="vertical-timing-vsync">Vertical Timing (vsync)</h4>
+<p>The vsync sends an active low signal to indicate the end of each frame. Each frame contains 525 lines which are divided into four parts:</p>
+<ul>
+<li>Display: 480 px</li>
+<li>Front porch: 10 px</li>
+<li>Vysnc pulse: 2 lines</li>
+<li>Back porch: 33 px</li>
+</ul>
+<p>The VGA controller uses the pixel clock and these timing references to track which pixel is being drawn. During the visible frame, the VGA renderer outputs an RGB color based on the object at that pixel, whether that’s a wall, the player, or the background. Outside the visible frame, RGB is held at zero (black) for blanking, while the sync pulses tell the monitor to return to the start of the next line (hsync) or the next frame (vsync). These timings were handled in <code>vga_window_timing.sv</code>.</p>
 </section>
 </section>
-<section id="block-diagrams" class="level2">
-<h2 class="anchored" data-anchor-id="block-diagrams">Block Diagrams</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="spi-receiver-and-packet-parsing" class="level2">
+<h2 class="anchored" data-anchor-id="spi-receiver-and-packet-parsing">SPI Receiver and Packet Parsing</h2>
+<p>The FPGA receives all of its data from the MCU over SPI in mode 0, with the MCU as the controller. The FPGA side is split into <code>fpga_spi.sv</code>, which receives individual bytes and <code>fpga_spi_top.sv</code>, which sorts those bytes into packets.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/fpga_spi_top.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 2: Block diagram of the SPI module.</figcaption>
+</figure>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Top level block diagram
+<p><code>fpga_spi.sv</code> runs on the SPI clock (SCK) from the MCU. It samples the data line on each rising edge of SCK and shifts the bit into an 8-bit shift register. After the eighth bit, it copies the finished byte into a holding register and flips a toggle bit. Chip select (CS) going high resets the receiver between packets. The rest of the FPGA runs on the 25.125 MHz pixel clock, which is unrelated to SCK, so the toggle bit and CS pass through flip-flop synchronizers before the pixel clock uses them.</p>
+<p><code>fpga_spi_top.sv</code> treates the first byte after CS as a command that tells it how to handle the rest of the packet:</p>
+<ul>
+<li><strong>Maze load (0x01):</strong> Each byte is written directly into the maze block RAM. The MCU sends this packet at startup and whenever the level resets.</li>
+<li><strong>Game state (0x02):</strong> The bytes are shifted into a 48-bit register. The game state is updated only once all six bytes have arrived, so a half-received packet is never used. The MCU sends this packet every game tick, and it contains:
+<ul>
+<li>Bytes 1-2: dot x-position</li>
+<li>Bytes 3-4: dot y-position</li>
+<li>Byte 5: seconds remaining</li>
+<li>Byte 6: minutes remaining and game mode (playing, won, lost)</li>
+</ul></li>
+</ul>
+</section>
+<section id="maze-memory" class="level2">
+<h2 class="anchored" data-anchor-id="maze-memory">Maze Memory</h2>
+<p>To efficiently utilize memory on the iCE40, the FPGA stores only the maze layout rather than storing the entire 640 x 480 frame each time. The screen is divided into 16 × 16 pixel tiles, giving a grid of 40 × 30 = 1,200 tiles. Each tile is stored as one bit (1 = wall, 0 = corridor), so the whole maze takes 1,200 bits or 150 bytes. <code>fpga_maze_ram.sv</code> uses a synchronous read, which lets the tools infer the memory as an EBR block. The SPI receiver writes into the memory and the renderer reads from it, both on the pixel clock.</p>
+<p><code>vga_maze.sv</code> converts the current pixel position into a tile lookup to indicate whether the current pixel is a wall or corridor. The block RAM returns data one clock cycle after it receives an address, so <code>vga_maze.sv</code> sends the address of the next pixel. The data then arrives exactly when that pixel is drawn. The bit index is delayed by one cycle to line up with it.</p>
+</section>
+<section id="rendering" class="level2">
+<h2 class="anchored" data-anchor-id="rendering">Rendering</h2>
+<p><code>vga_renderer.sv</code> decides the color of every pixel as it is drawn.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/vga_renderer.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 3: Block diagram of the renderer module.</figcaption>
+</figure>
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/vga_top.jpg" class="img-fluid"></p>
-<p>Figure 1: Block diagram of the top level module.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Renderer block diagram
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/vga_renderer.jpg" class="img-fluid"></p>
-<p>Figure 2: Block diagram of the renderer module.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Countdown block diagram
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/vga_countdown.jpg" class="img-fluid"></p>
-<p>Figure 3: Block diagram of the countdown module.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>SPI block diagram
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/fpga_spi_top.jpg" class="img-fluid"></p>
-<p>Figure 4: Block diagram of the SPI module.</p>
-</div>
-</div>
-</div>
+<p>Each sprite module checks whether the current x- and y- position falls inside its shape and outputs a single on/off signal:</p>
+<ul>
+<li><code>vga_maze.sv</code>: whether the pixel is part of a wall.</li>
+<li><code>vga_player.sv</code>: draws the player as an 8 × 8 rounded dot. Its shape is stored as eight rows of bits.</li>
+<li><code>vga_countdown.sv</code>: draws the timer in minutes:seconds (ex. 2:00) format. It uses three copies of <code>vga_digit_display.sv</code> and two small squares for the colon.</li>
+<li><code>vga_digit_display.sv</code>: a reusable seven-segment digit, each segment is a rectangle that turns on based on the digit value.</li>
+<li><code>vga_game_end.sv</code>: when the game is won or lost, draws a box in the middle of the screen with “YOU WIN” or “YOU LOSE.”</li>
+</ul>
+<p>When objects overlap, the renderer picks color priority:</p>
+<ol type="1">
+<li>Blanking (outside the visible area): black</li>
+<li>Timer: white</li>
+<li>End-game text: green for a win, red for a loss</li>
+<li>End-game box border: white</li>
+<li>End-game box fill: black</li>
+<li>Player: red</li>
+<li>Goal tile: yellow</li>
+<li>Walls: white</li>
+<li>Corridors: black</li>
+</ol>
+<p>To avoid tearing, the renderer copies the player position, timer, and game mode once per frame, at the first pixel of vertical blanking. Every pixel in the next frame then uses the same game state, even if a new SPI packet arrives mid-frame. The final color is also registered so the RGB pins change only on clock edges. Because this delays the color by one clock, the hsync and vsync signals are registered too, so all the outputs stay aligned.</p>
 </section>
 <section id="schematics" class="level2">
 <h2 class="anchored" data-anchor-id="schematics">Schematics</h2>
@@ -266,96 +279,60 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <section id="testbench-results" class="level3">
 <h3 class="anchored" data-anchor-id="testbench-results">Testbench Results</h3>
+<p>The testbenches were used to check the two most timing-sensitive parts of the FPGA design in simulation before testing on hardware. The VGA window timing testbench checks that the counters, hsync, vsync, and video_on follow the 640 × 480 at 60 Hz standard, with the correct pulse widths and edge positions and a total frame of 800 × 525 = 420,000 clocks. The SPI testbench acts as the MCU and sends real packets. It confirms that each byte is received correctly across the SPI and pixel clock domains, that game-state packets decode into the correct 48-bit state, and that the 150-byte maze is stored in block RAM and reads back correctly. Each testbench uses self-checking assertions that print PASSED or FAILED, so a correct waveform and a clean transcript together show that the module works.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>VGA window timing functionality
+<span class="screen-reader-only">Note</span>VGA Window Timing Functionality
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><img src="images/tb/window_timing_waves.png" class="img-fluid"></p>
-<p>Figure 5: VGA window timing functionality.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/tb/window_timing_waves.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 4: VGA window timing functionality.</figcaption>
+</figure>
+</div>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>SPI byte functionality
+<span class="screen-reader-only">Note</span>SPI Functionality
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><img src="images/tb/spi_byte_validation.png" class="img-fluid"></p>
-<p>Figure 6: SPI byte functionality.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>SPI packet functionality
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/tb/spi_first_packet.png" class="img-fluid"></p>
-<p>Figure 7: SPI packet functionality.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>SPI maze functionality
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/tb/spi_maze_load.png" class="img-fluid"></p>
-<p>Figure 8: SPI maze functionality.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>SPI RAM functionality
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/tb/spi_RAM_readback.png" class="img-fluid"></p>
-<p>Figure 9: SPI RAM functionality.</p>
+<p><img src="images/tb/spi_byte_validation.png" class="img-fluid"> Figure 5: SPI byte functionality.</p>
+<p><img src="images/tb/spi_first_packet.png" class="img-fluid"> Figure 6: SPI packet functionality.</p>
+<p><img src="images/tb/spi_maze_load.png" class="img-fluid"> Figure 7: SPI maze functionality.</p>
+<p><img src="images/tb/spi_RAM_readback.png" class="img-fluid"> Figure 8: SPI RAM functionality.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="oscilloscope-traces" class="level3">
 <h3 class="anchored" data-anchor-id="oscilloscope-traces">Oscilloscope Traces</h3>
+<p>The oscilloscope traces confirm that the timing verified in simulation also holds on the real hardware, running from the PLL’s 25.125 MHz clock. We measured the hsync and vsync signals at the FPGA output pins and compared them to the expected values:</p>
+<ul>
+<li>Hsync low pulse: 96 / 25.125 MHz ≈ 3.82 µs</li>
+<li>Hsync period: 800 / 25.125 MHz ≈ 31.8 µs (≈ 31.4 kHz)</li>
+<li>Vsync low pulse: 2 lines ≈ 63.7 µs</li>
+<li>Vsync period: 525 lines ≈ 16.7 ms (≈ 59.8 Hz)</li>
+</ul>
+<p>The measured values matched these closely, which confirms that the PLL produces the correct pixel clock and that the monitor receives standard 640 × 480 at 60 Hz sync signals.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -364,17 +341,15 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><img src="images/tb/hsync_low_pulse.png" class="img-fluid"></p>
-<p>Figure 10: HSYNC low pulse reading.</p>
-<p><img src="images/tb/hsync_period.png" class="img-fluid"></p>
-<p>Figure 11: HSYNC period reading.</p>
+<p><img src="images/tb/hsync_low_pulse.png" class="img-fluid"> Figure 9: HSYNC low pulse reading.</p>
+<p><img src="images/tb/hsync_period.png" class="img-fluid"> Figure 10: HSYNC period reading.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -383,15 +358,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><img src="images/tb/vsync_low_pulse.png" class="img-fluid"></p>
-<p>Figure 12: VSYNC low pulse reading.</p>
-<p><img src="images/tb/vsync_period.png" class="img-fluid"></p>
-<p>Figure 13: VSYNC period reading.</p>
+<p><img src="images/tb/vsync_low_pulse.png" class="img-fluid"> Figure 11: VSYNC low pulse reading.</p>
+<p><img src="images/tb/vsync_period.png" class="img-fluid"> Figure 12: VSYNC period reading.</p>
 </div>
 </div>
 </div>
+<p>The full FPGA source code is available on <a href="https://github.com/rlxkong/E155-Final-Project">GitHub</a>.</p>
 
 
 </section>
