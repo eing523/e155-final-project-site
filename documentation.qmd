@@ -20,6 +20,8 @@ The game logic involves reading the player's joystick inputs, managing the count
 
 To view more information about the game logic in depth, see the [MCU Design](mcu-design.qmd) page.
 
+## System Diagram
+[System Diagram](images/system_diagram.jpg)
 
 ## Bill of Materials
 
