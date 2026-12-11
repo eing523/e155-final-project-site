@@ -21,6 +21,13 @@
     "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
   },
   {
+    "objectID": "mcu-design.html#game-logic",
+    "href": "mcu-design.html#game-logic",
+    "title": "MCU Design",
+    "section": "Game Logic",
+    "text": "Game Logic\n\nJoystick module\nThe joystick module contains the logic for x and y axis movement for the two joysticks, respectively.\nThe design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.\nThere is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.\nA helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.\nThere is also logic for updating the position of the sprite based on the analog input from the joystick.\nLogic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.\n\n\nCountdown module\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.\n\n\nGame end module\nThe game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.\nWhen the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.\nThe player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.\n\n\nMaze module\nThis module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.\n\n\nWall physics module\n\n\nTick module\n\n\nADC\n\n\nSPI\nXYZ"
+  },
+  {
     "objectID": "mcu-design.html#schematics",
     "href": "mcu-design.html#schematics",
     "title": "MCU Design",
@@ -28,60 +35,11 @@
     "text": "Schematics\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit."
   },
   {
-    "objectID": "mcu-design.html#joystick-module",
-    "href": "mcu-design.html#joystick-module",
+    "objectID": "mcu-design.html#results",
+    "href": "mcu-design.html#results",
     "title": "MCU Design",
-    "section": "Joystick module",
-    "text": "Joystick module\nThe joystick module contains the logic for x and y axis movement for the two joysticks, respectively.\nThe design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.\nThere is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.\nA helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.\nThere is also logic for updating the position of the sprite based on the analog input from the joystick.\nLogic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen."
-  },
-  {
-    "objectID": "mcu-design.html#countdown-module",
-    "href": "mcu-design.html#countdown-module",
-    "title": "MCU Design",
-    "section": "Countdown module",
-    "text": "Countdown module\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module."
-  },
-  {
-    "objectID": "mcu-design.html#game-end-module",
-    "href": "mcu-design.html#game-end-module",
-    "title": "MCU Design",
-    "section": "Game end module",
-    "text": "Game end module\nThe game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.\nWhen the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.\nThe player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over."
-  },
-  {
-    "objectID": "mcu-design.html#maze-module",
-    "href": "mcu-design.html#maze-module",
-    "title": "MCU Design",
-    "section": "Maze module",
-    "text": "Maze module\nThis module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide."
-  },
-  {
-    "objectID": "mcu-design.html#wall-physics-module",
-    "href": "mcu-design.html#wall-physics-module",
-    "title": "MCU Design",
-    "section": "Wall physics module",
-    "text": "Wall physics module"
-  },
-  {
-    "objectID": "mcu-design.html#tick-module",
-    "href": "mcu-design.html#tick-module",
-    "title": "MCU Design",
-    "section": "Tick module",
-    "text": "Tick module"
-  },
-  {
-    "objectID": "mcu-design.html#adc",
-    "href": "mcu-design.html#adc",
-    "title": "MCU Design",
-    "section": "ADC",
-    "text": "ADC"
-  },
-  {
-    "objectID": "mcu-design.html#spi",
-    "href": "mcu-design.html#spi",
-    "title": "MCU Design",
-    "section": "SPI",
-    "text": "SPI\nXYZ"
+    "section": "Results",
+    "text": "Results"
   },
   {
     "objectID": "fpga-design.html",
@@ -98,6 +56,13 @@
     "text": "The FPGA is responsible for the VGA display logic."
   },
   {
+    "objectID": "fpga-design.html#vga-timing",
+    "href": "fpga-design.html#vga-timing",
+    "title": "FPGA Design",
+    "section": "VGA Timing",
+    "text": "VGA Timing\nThe VGA produces a 640 × 480 image.\n\nModule 1\n\n\nModule 2"
+  },
+  {
     "objectID": "fpga-design.html#block-diagrams",
     "href": "fpga-design.html#block-diagrams",
     "title": "FPGA Design",
@@ -112,11 +77,11 @@
     "text": "Schematics\nxyz"
   },
   {
-    "objectID": "fpga-design.html#vga-timing",
-    "href": "fpga-design.html#vga-timing",
+    "objectID": "fpga-design.html#results",
+    "href": "fpga-design.html#results",
     "title": "FPGA Design",
-    "section": "VGA Timing",
-    "text": "VGA Timing\nThe VGA produces a 640 × 480 image.\n\nModule 1\n\n\nModule 2"
+    "section": "Results",
+    "text": "Results\n\nTestbench Results\n\n\n\n\n\n\nNoteVGA window timing functionality\n\n\n\n\n\n\nFigure 5: VGA window timing functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI byte functionality\n\n\n\n\n\n\nFigure 6: SPI byte functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI packet functionality\n\n\n\n\n\n\nFigure 7: SPI packet functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI maze functionality\n\n\n\n\n\n\nFigure 8: SPI maze functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI RAM functionality\n\n\n\n\n\n\nFigure 9: SPI RAM functionality.\n\n\n\n\n\nOscilloscope Traces\n\n\n\n\n\n\nNoteHSYNC readings\n\n\n\n\n\n\nFigure 10: HSYNC low pulse reading.\n\nFigure 11: HSYNC period reading.\n\n\n\n\n\n\n\n\n\nNoteVSYNC readings\n\n\n\n\n\n\nFigure 12: VSYNC low pulse reading.\n\nFigure 13: VSYNC period reading."
   },
   {
     "objectID": "documentation.html",
@@ -133,18 +98,18 @@
     "text": "The Github repository link is found here.\nnote: make sure to have a README in the repo"
   },
   {
-    "objectID": "documentation.html#fpga-vga-display",
-    "href": "documentation.html#fpga-vga-display",
+    "objectID": "documentation.html#fpga---vga-display",
+    "href": "documentation.html#fpga---vga-display",
     "title": "Documentation",
-    "section": "FPGA VGA Display",
-    "text": "FPGA VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to insert link here, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nXYZ"
+    "section": "FPGA - VGA Display",
+    "text": "FPGA - VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to insert link here, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nTo view more information about the VGA display in depth, see the FPGA Design page."
   },
   {
-    "objectID": "documentation.html#mcu-game-logic",
-    "href": "documentation.html#mcu-game-logic",
+    "objectID": "documentation.html#mcu---game-logic",
+    "href": "documentation.html#mcu---game-logic",
     "title": "Documentation",
-    "section": "MCU Game Logic",
-    "text": "MCU Game Logic\nddd"
+    "section": "MCU - Game Logic",
+    "text": "MCU - Game Logic\nThe game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.\nTo view more information about the game logic in depth, see the MCU Design page."
   },
   {
     "objectID": "documentation.html#bill-of-materials",
@@ -187,13 +152,6 @@
     "title": "Two-Player Maze Game",
     "section": "Project Demo",
     "text": "Project Demo\nAdd your project demonstration video here when it is ready to share."
-  },
-  {
-    "objectID": "index.html#schematics",
-    "href": "index.html#schematics",
-    "title": "Two-Player Maze Game",
-    "section": "Schematics",
-    "text": "Schematics\nInsert circuitry here"
   },
   {
     "objectID": "index.html#new-hardware-used",
@@ -243,54 +201,5 @@
     "title": "Results",
     "section": "Quantitative Results (where applicable)",
     "text": "Quantitative Results (where applicable)"
-  },
-  {
-    "objectID": "documentation.html#fpga---vga-display",
-    "href": "documentation.html#fpga---vga-display",
-    "title": "Documentation",
-    "section": "FPGA - VGA Display",
-    "text": "FPGA - VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to insert link here, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nTo view more information about the VGA display in depth, see the FPGA Design page."
-  },
-  {
-    "objectID": "documentation.html#mcu---game-logic",
-    "href": "documentation.html#mcu---game-logic",
-    "title": "Documentation",
-    "section": "MCU - Game Logic",
-    "text": "MCU - Game Logic\nThe game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.\nTo view more information about the game logic in depth, see the MCU Design page."
-  },
-  {
-    "objectID": "mcu-design.html#game-logic",
-    "href": "mcu-design.html#game-logic",
-    "title": "MCU Design",
-    "section": "Game Logic",
-    "text": "Game Logic\n\nJoystick module\nThe joystick module contains the logic for x and y axis movement for the two joysticks, respectively.\nThe design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.\nThere is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.\nA helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.\nThere is also logic for updating the position of the sprite based on the analog input from the joystick.\nLogic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.\n\n\nCountdown module\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.\n\n\nGame end module\nThe game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.\nWhen the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.\nThe player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.\n\n\nMaze module\nThis module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.\n\n\nWall physics module\n\n\nTick module\n\n\nADC\n\n\nSPI\nXYZ"
-  },
-  {
-    "objectID": "fpga-design.html#module-2",
-    "href": "fpga-design.html#module-2",
-    "title": "FPGA Design",
-    "section": "Module 2",
-    "text": "Module 2"
-  },
-  {
-    "objectID": "fpga-design.html#testbench-results",
-    "href": "fpga-design.html#testbench-results",
-    "title": "FPGA Design",
-    "section": "Testbench Results",
-    "text": "Testbench Results\n\n\n\n\n\n\nNoteVGA window timing functionality\n\n\n\n\n\n\nFigure 5: VGA window timing functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI byte functionality\n\n\n\n\n\n\nFigure 6: SPI byte functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI packet functionality\n\n\n\n\n\n\nFigure 7: SPI packet functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI maze functionality\n\n\n\n\n\n\nFigure 8: SPI maze functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI RAM functionality\n\n\n\n\n\n\nFigure 9: SPI RAM functionality.\n\n\n\n\nOscilloscope Traces"
-  },
-  {
-    "objectID": "mcu-design.html#results",
-    "href": "mcu-design.html#results",
-    "title": "MCU Design",
-    "section": "Results",
-    "text": "Results"
-  },
-  {
-    "objectID": "fpga-design.html#results",
-    "href": "fpga-design.html#results",
-    "title": "FPGA Design",
-    "section": "Results",
-    "text": "Results\n\nTestbench Results\n\n\n\n\n\n\nNoteVGA window timing functionality\n\n\n\n\n\n\nFigure 5: VGA window timing functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI byte functionality\n\n\n\n\n\n\nFigure 6: SPI byte functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI packet functionality\n\n\n\n\n\n\nFigure 7: SPI packet functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI maze functionality\n\n\n\n\n\n\nFigure 8: SPI maze functionality.\n\n\n\n\n\n\n\n\n\nNoteSPI RAM functionality\n\n\n\n\n\n\nFigure 9: SPI RAM functionality.\n\n\n\n\n\nOscilloscope Traces\n\n\n\n\n\n\nNoteHSYNC readings\n\n\n\n\n\n\nFigure 10: HSYNC low pulse reading.\n\nFigure 11: HSYNC period reading.\n\n\n\n\n\n\n\n\n\nNoteVSYNC readings\n\n\n\n\n\n\nFigure 12: VSYNC low pulse reading.\n\nFigure 13: VSYNC period reading."
   }
 ]
