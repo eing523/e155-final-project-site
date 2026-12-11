@@ -4,71 +4,82 @@ title: "MCU Design"
 
 ## Overview
 
-The MCU manages the game logic of the two-player maze. It reads the player's joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI.
+The MCU runs the game logic for the two-player maze. It reads both joysticks with the ADC, moves the dot, checks for wall collisions, keeps track of the countdown and the win/lose state, and sends the maze and game state to the FPGA over SPI. Everything runs from a 60 Hz game tick. Each tick, the MCU reads the joysticks, updates the game, and sends one game-state packet to the FPGA.
 
 ## Game Logic
 
 ### Joystick module
+`joystick.c`
 
-The joystick module contains the logic for x and y axis movement for the two joysticks, respectively.
+The joystick module contains the logic for x- and y-axis movement for the two joysticks, respectively. It takes the analog input from each joystick and calibrates it to determine the movement and direction of the sprite.
 
-The design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.
-
-There is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.
-
-A helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.
-
-There is also logic for updating the position of the sprite based on the analog input from the joystick. 
-
-Logic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.
+- **Startup**: The sprite's initial state is set so that it starts motionless instead of drifting when the game begins.
+- **Velocity**: A helper function computes the sprite's velocity from how far the player pushes the joystick from its center. The farther the joystick is pushed, the faster the dot moves.
+- **Position**: The sprite's position is updated every tick based on the analog input from the joystick.
+- **Screen bounds**: The sprite is kept within the VGA display so that it never goes off-screen.
 
 ### Buttons module
+`buttons.c`
 
-This module initializes the peripherals for the buttons on the joysticks in order to enable their usage.
+This module initializes the GPIO pins for the push buttons on the joysticks so they can be used to restart the game.
 
 ### Countdown module
+`countdown.c`
 
 The countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.
 
 When the timer reaches 0, the game stops and displays a "YOU LOSE" message on the VGA display. These messages are controlled by logic in the game end module.
 
 ### Game end module
+`game_end.c`
 
-The game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.
+The game end module determines when the game is over. The game can end in two ways:
 
-When the players complete the maze, a "YOU WIN" message is displayed on the VGA display. When the countdown timer reaches 0, a "YOU LOSE" message is displayed on the VGA display.
+- Win: The players reach the goal, and "YOU WIN" is shown on the VGA display.
+- Lose: The countdown timer reaches 0, and "YOU LOSE" is shown on the VGA display.
 
-The player cannot move their sprite after the game ends until they press the joystick down. This will cause the game to proceed either to the next maze or to restart the current one, depending on if the players won or lost respectively.
+After the game ends, the players cannot move the sprite until one of them presses down on a joystick. After a win, this moves on to the next maze. After a loss, it restarts the current maze.
 
 ### Maze module
-This module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.
+`maze.c`
+
+This module contains the maze designs, stored as rows of 40 tiles with 5 bytes per row.
+
+- Rows 0–2: the HUD strip at the top of the screen, where no maze is drawn
+- Rows 3–29: the maze itself, which is 39 tiles wide
 
 ### Wall physics module
+`walls.c`
 
-This module makes sure that the sprite doesn't glitch through the walls of the maze. It contains logic for preventing the sprite from leaving the screen, finding where the sprite hits the wall, and contains logic to stop the sprite from going through the wall.
+This module makes sure the sprite doesn't glitch through the walls of the maze. It contains logic for:
+
+- Keeping the sprite from leaving the screen
+- Finding where the sprite hits a wall
+- Stopping the sprite from moving through the wall
 
 ### Tick module
+`tick.c`
 
 This module is used to make sure that the game logic runs at 60 Hz such that it matches the refresh rate of the VGA display. This is important because if the game logic runs at a different rate than the VGA display, it can cause glitches in the game. TIM6 and interrupts are utilized in order to make this happen.
 
 ### ADC module
+`adc.c`
 
 This module is used to initialize and read the ADC logic. Appropriate peripherals were used in order to initialize the ADC logic and read the analog input from the joysticks. The ADC logic is used to read the analog input from the joysticks and convert it to a digital value that can be used by the game logic.
 
 ### SPI module
+`spi.c`
 
-This module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file spi_receiver.sv.
+This module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file `spi_receiver.sv`.
 
 ### FPGA module
-This module builds the packets from the MCU and sends them over to the FPGA with the SPI driver. It does this by converting binary values to decimal, loading the maze into the FPGA, and sending the game state to the FPGA.
+`fpga.c`
+
+This module builds the packets from the MCU and sends them to the FPGA using the SPI driver. It:
+
+- Loads the maze into the FPGA
+- Sends the 48-bit (6-byte) game state to the FPGA every tick
+- Converts the remaining time from seconds into BCD digits, so the FPGA can display each digit directly
 
 ## Schematics
-
-::: {.callout-note collapse="true"}
-## Joystick Schematic
-![](images/schematic.jpg)
-
-Figure 1: Schematic of the physical circuit.
-:::
-
-Figure 1 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.
+The schematic involving the entire system is illustrated in the [Documentation](documentation.qmd) Schematics section.

@@ -82,8 +82,7 @@ When objects overlap, the renderer picks color priority:
 To avoid tearing, the renderer copies the player position, timer, and game mode once per frame, at the first pixel of vertical blanking. Every pixel in the next frame then uses the same game state, even if a new SPI packet arrives mid-frame. The final color is also registered so the RGB pins change only on clock edges. Because this delays the color by one clock, the hsync and vsync signals are registered too, so all the outputs stay aligned.
 
 ## Schematics
-
-The schematic involving the entire system is illustrated in the [MCU Design](mcu-design.qmd) Schematics section.
+The schematic involving the entire system is illustrated in the [Documentation](documentation.qmd) Schematics section.
 
 ## Results
 ### Testbench Results

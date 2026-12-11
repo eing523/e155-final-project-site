@@ -135,10 +135,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#hardware-overview" id="toc-hardware-overview" class="nav-link active" data-scroll-target="#hardware-overview">Hardware Overview</a></li>
+  <li><a href="#system-diagram" id="toc-system-diagram" class="nav-link active" data-scroll-target="#system-diagram">System Diagram</a></li>
+  <li><a href="#hardware-overview" id="toc-hardware-overview" class="nav-link" data-scroll-target="#hardware-overview">Hardware Overview</a></li>
+  <li><a href="#schematic" id="toc-schematic" class="nav-link" data-scroll-target="#schematic">Schematic</a></li>
   <li><a href="#fpga---vga-display" id="toc-fpga---vga-display" class="nav-link" data-scroll-target="#fpga---vga-display">FPGA - VGA Display</a></li>
   <li><a href="#mcu---game-logic" id="toc-mcu---game-logic" class="nav-link" data-scroll-target="#mcu---game-logic">MCU - Game Logic</a></li>
-  <li><a href="#system-diagram" id="toc-system-diagram" class="nav-link" data-scroll-target="#system-diagram">System Diagram</a></li>
+  <li><a href="#source-code" id="toc-source-code" class="nav-link" data-scroll-target="#source-code">Source Code</a></li>
   <li><a href="#bill-of-materials" id="toc-bill-of-materials" class="nav-link" data-scroll-target="#bill-of-materials">Bill of Materials</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
@@ -166,10 +168,98 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="system-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="system-diagram">System Diagram</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/system_diagram.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 1: System Block Diagram</figcaption>
+</figure>
+</div>
+<p>Figure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display.</p>
+</section>
 <section id="hardware-overview" class="level2">
 <h2 class="anchored" data-anchor-id="hardware-overview">Hardware Overview</h2>
-<p>The Github repository link is found <a href="https://github.com/rlxkong/E155-Final-Project">here</a>.</p>
-<p>The README is available in the link above.</p>
+<p>The project adds three new pieces of hardware beyond what we used in the E155 labs:</p>
+<p>Joysticks (ADC). Each player uses a 2-axis analog thumb joystick. Each axis is a potentiometer whose output voltage changes as the stick moves. The MCU reads those voltages with its ADC, a peripheral we had not used in the labs. Player 1’s horizontal output connects to PA0 (ADC1_IN5), and Player 2’s vertical output connects to PA1 (ADC1_IN6), so each player controls only one axis of the dot. The joysticks are powered from 3.3 V instead of 5 V, which keeps their outputs within the ADC’s 0–3.3 V input range.</p>
+<p>Embedded Block RAM (EBR). A full 640 × 480 frame buffer would not fit in the iCE40 UP5K’s memory, so the FPGA stores only the maze layout in its embedded block RAM. The maze is a 40 × 30 grid of 16 × 16 pixel tiles, with each tile stored as one bit (wall or corridor). The whole maze is 1,200 bits, or 150 bytes, and fits in a single EBR block. The MCU sends the maze over SPI at startup, and the FPGA reads it back as each pixel is drawn.</p>
+<p>VGA display. The FPGA drives a 640 × 480 VGA monitor at 60 Hz through a DE-15 female connector. HSYNC and VSYNC connect directly to pins 13 and 14. The red, green, and blue signals each pass through a series resistor to bring the FPGA’s 3.3 V output down to the roughly 0.7 V that VGA expects, and connect to pins 1, 2, and 3. The FPGA’s PLL generates the 25.125 MHz pixel clock from the UPduino’s 12 MHz crystal.</p>
+</section>
+<section id="schematic" class="level2">
+<h2 class="anchored" data-anchor-id="schematic">Schematic</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/schematic.jpg" class="img-fluid figure-img"></p>
+<figcaption>Figure 2: Schematic of the physical circuit.</figcaption>
+</figure>
+</div>
+<p>Figure 2 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Signal</th>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Player 1 VRx</td>
+<td>Joystick 1</td>
+<td>MCU PA0 (ADC1_IN5)</td>
+</tr>
+<tr class="even">
+<td>Player 2 VRy</td>
+<td>Joystick 2</td>
+<td>MCU PA1 (ADC1_IN6)</td>
+</tr>
+<tr class="odd">
+<td>Restart button</td>
+<td>Joystick SW</td>
+<td>MCU PB0 / PB1 (internal pull-up)</td>
+</tr>
+<tr class="even">
+<td>SPI SCK</td>
+<td>MCU PB3</td>
+<td>FPGA</td>
+</tr>
+<tr class="odd">
+<td>SPI COPI</td>
+<td>MCU PB5</td>
+<td>FPGA</td>
+</tr>
+<tr class="even">
+<td>SPI CS</td>
+<td>MCU PA11</td>
+<td>FPGA</td>
+</tr>
+<tr class="odd">
+<td>HSYNC</td>
+<td>FPGA P13</td>
+<td>DE-15 pin 13</td>
+</tr>
+<tr class="even">
+<td>VSYNC</td>
+<td>FPGA P12</td>
+<td>DE-15 pin 14</td>
+</tr>
+<tr class="odd">
+<td>Red / Green / Blue</td>
+<td>FPGA P10, P19, P20 (through resistors)</td>
+<td>DE-15 pins 1 / 2 / 3</td>
+</tr>
+<tr class="even">
+<td>Ground</td>
+<td>Board ground</td>
+<td>DE-15 pin 10</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="fpga---vga-display" class="level2">
 <h2 class="anchored" data-anchor-id="fpga---vga-display">FPGA - VGA Display</h2>
@@ -181,10 +271,9 @@ ul.task-list li input[type="checkbox"] {
 <p>The MCU is responsible for managing the game logic of the two-player maze. The game logic involves reading the player’s joystick inputs, managing the countdown timer, ADC logic, the game end message, handling wall logic, containing the maze design, and communicating with the FPGA over SPI.</p>
 <p>To view more information about the game logic in depth, see the <a href="./mcu-design.html">MCU Design</a> page.</p>
 </section>
-<section id="system-diagram" class="level2">
-<h2 class="anchored" data-anchor-id="system-diagram">System Diagram</h2>
-<p><img src="images/system_diagram.jpg" class="img-fluid"> Figure 1: System Block Diagram</p>
-<p>Figure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display.</p>
+<section id="source-code" class="level2">
+<h2 class="anchored" data-anchor-id="source-code">Source Code</h2>
+<p>The Github repository link is found <a href="https://github.com/rlxkong/E155-Final-Project">here</a>.</p>
 </section>
 <section id="bill-of-materials" class="level2">
 <h2 class="anchored" data-anchor-id="bill-of-materials">Bill of Materials</h2>
