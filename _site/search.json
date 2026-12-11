@@ -98,11 +98,25 @@
     "text": "Figure 1: System Block Diagram\n\n\nFigure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display."
   },
   {
+    "objectID": "documentation.html#system-diagram",
+    "href": "documentation.html#system-diagram",
+    "title": "Documentation",
+    "section": "",
+    "text": "Figure 1: System Block Diagram\n\n\nFigure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display."
+  },
+  {
     "objectID": "documentation.html#hardware-overview",
     "href": "documentation.html#hardware-overview",
     "title": "Documentation",
     "section": "Hardware Overview",
     "text": "Hardware Overview\nThe project adds three new pieces of hardware beyond what we used in the E155 labs:\nJoysticks (ADC). Each player uses a 2-axis analog thumb joystick. Each axis is a potentiometer whose output voltage changes as the stick moves. The MCU reads those voltages with its ADC, a peripheral we had not used in the labs. Player 1’s horizontal output connects to PA0 (ADC1_IN5), and Player 2’s vertical output connects to PA1 (ADC1_IN6), so each player controls only one axis of the dot. The joysticks are powered from 3.3 V instead of 5 V, which keeps their outputs within the ADC’s 0–3.3 V input range.\nEmbedded Block RAM (EBR). A full 640 × 480 frame buffer would not fit in the iCE40 UP5K’s memory, so the FPGA stores only the maze layout in its embedded block RAM. The maze is a 40 × 30 grid of 16 × 16 pixel tiles, with each tile stored as one bit (wall or corridor). The whole maze is 1,200 bits, or 150 bytes, and fits in a single EBR block. The MCU sends the maze over SPI at startup, and the FPGA reads it back as each pixel is drawn.\nVGA display. The FPGA drives a 640 × 480 VGA monitor at 60 Hz through a DE-15 female connector. HSYNC and VSYNC connect directly to pins 13 and 14. The red, green, and blue signals each pass through a series resistor to bring the FPGA’s 3.3 V output down to the roughly 0.7 V that VGA expects, and connect to pins 1, 2, and 3. The FPGA’s PLL generates the 25.125 MHz pixel clock from the UPduino’s 12 MHz crystal."
+  },
+  {
+    "objectID": "documentation.html#schematic",
+    "href": "documentation.html#schematic",
+    "title": "Documentation",
+    "section": "Schematic",
+    "text": "Schematic\n\n\n\nFigure 2: Schematic of the physical circuit.\n\n\nFigure 2 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.\n\n\n\n\n\n\n\n\nSignal\nFrom\nTo\n\n\n\n\nPlayer 1 VRx\nJoystick 1\nMCU PA0 (ADC1_IN5)\n\n\nPlayer 2 VRy\nJoystick 2\nMCU PA1 (ADC1_IN6)\n\n\nRestart button\nJoystick SW\nMCU PB0 / PB1 (internal pull-up)\n\n\nSPI SCK\nMCU PB3\nFPGA\n\n\nSPI COPI\nMCU PB5\nFPGA\n\n\nSPI CS\nMCU PA11\nFPGA\n\n\nHSYNC\nFPGA P13\nDE-15 pin 13\n\n\nVSYNC\nFPGA P12\nDE-15 pin 14\n\n\nRed / Green / Blue\nFPGA P10, P19, P20 (through resistors)\nDE-15 pins 1 / 2 / 3\n\n\nGround\nBoard ground\nDE-15 pin 10"
   },
   {
     "objectID": "documentation.html#fpga---vga-display",
@@ -119,11 +133,11 @@
     "text": "MCU - Game Logic\nThe MCU is responsible for managing the game logic of the two-player maze. The game logic involves reading the player’s joystick inputs, managing the countdown timer, ADC logic, the game end message, handling wall logic, containing the maze design, and communicating with the FPGA over SPI.\nTo view more information about the game logic in depth, see the MCU Design page."
   },
   {
-    "objectID": "documentation.html#system-diagram",
-    "href": "documentation.html#system-diagram",
+    "objectID": "documentation.html#source-code",
+    "href": "documentation.html#source-code",
     "title": "Documentation",
-    "section": "",
-    "text": "Figure 1: System Block Diagram\n\n\nFigure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display."
+    "section": "Source Code",
+    "text": "Source Code\nThe Github repository link is found here."
   },
   {
     "objectID": "documentation.html#bill-of-materials",
@@ -201,19 +215,5 @@
     "title": "Results",
     "section": "Project Photos",
     "text": "Project Photos\nXYZ"
-  },
-  {
-    "objectID": "documentation.html#schematic",
-    "href": "documentation.html#schematic",
-    "title": "Documentation",
-    "section": "Schematic",
-    "text": "Schematic\n\n\n\nFigure 2: Schematic of the physical circuit.\n\n\nFigure 2 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.\n\n\n\n\n\n\n\n\nSignal\nFrom\nTo\n\n\n\n\nPlayer 1 VRx\nJoystick 1\nMCU PA0 (ADC1_IN5)\n\n\nPlayer 2 VRy\nJoystick 2\nMCU PA1 (ADC1_IN6)\n\n\nRestart button\nJoystick SW\nMCU PB0 / PB1 (internal pull-up)\n\n\nSPI SCK\nMCU PB3\nFPGA\n\n\nSPI COPI\nMCU PB5\nFPGA\n\n\nSPI CS\nMCU PA11\nFPGA\n\n\nHSYNC\nFPGA P13\nDE-15 pin 13\n\n\nVSYNC\nFPGA P12\nDE-15 pin 14\n\n\nRed / Green / Blue\nFPGA P10, P19, P20 (through resistors)\nDE-15 pins 1 / 2 / 3\n\n\nGround\nBoard ground\nDE-15 pin 10"
-  },
-  {
-    "objectID": "documentation.html#source-code",
-    "href": "documentation.html#source-code",
-    "title": "Documentation",
-    "section": "Source Code",
-    "text": "Source Code\nThe Github repository link is found here."
   }
 ]
