@@ -112,6 +112,13 @@
     "text": "MCU - Game Logic\nThe game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.\nTo view more information about the game logic in depth, see the MCU Design page."
   },
   {
+    "objectID": "documentation.html#system-diagram",
+    "href": "documentation.html#system-diagram",
+    "title": "Documentation",
+    "section": "System Diagram",
+    "text": "System Diagram\n Figure 1: System Block Diagram"
+  },
+  {
     "objectID": "documentation.html#bill-of-materials",
     "href": "documentation.html#bill-of-materials",
     "title": "Documentation",
