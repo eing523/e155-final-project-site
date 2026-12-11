@@ -35,13 +35,6 @@
     "text": "Schematics\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit.\n\n\n\nFigure 1 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector."
   },
   {
-    "objectID": "mcu-design.html#results",
-    "href": "mcu-design.html#results",
-    "title": "MCU Design",
-    "section": "Results",
-    "text": "Results"
-  },
-  {
     "objectID": "fpga-design.html",
     "href": "fpga-design.html",
     "title": "FPGA Design",
@@ -187,27 +180,6 @@
     "title": "Results",
     "section": "",
     "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable"
-  },
-  {
-    "objectID": "results.html#verification",
-    "href": "results.html#verification",
-    "title": "Results",
-    "section": "Verification",
-    "text": "Verification\nThe system can be checked at both the module and hardware levels:\n\nConfirm that VGA synchronization and the active display region follow the intended timing.\nVerify that SPI messages update reel outcomes and credit displays.\nXYZ"
-  },
-  {
-    "objectID": "results.html#project-development",
-    "href": "results.html#project-development",
-    "title": "Results",
-    "section": "Project Development",
-    "text": "Project Development\nAdd photos of the completed hardware, development milestones, and any quantitative results here."
-  },
-  {
-    "objectID": "results.html#quantitative-results-where-applicable",
-    "href": "results.html#quantitative-results-where-applicable",
-    "title": "Results",
-    "section": "Quantitative Results (where applicable)",
-    "text": "Quantitative Results (where applicable)"
   },
   {
     "objectID": "results.html#project-photos",
