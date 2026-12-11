@@ -11,35 +11,28 @@
     "href": "mcu-design.html",
     "title": "MCU Design",
     "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI."
   },
   {
     "objectID": "mcu-design.html#overview",
     "href": "mcu-design.html#overview",
     "title": "MCU Design",
     "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, and communicates with the FPGA over SPI."
+    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI."
   },
   {
     "objectID": "mcu-design.html#game-logic",
     "href": "mcu-design.html#game-logic",
     "title": "MCU Design",
     "section": "Game Logic",
-    "text": "Game Logic\n\nJoystick module\nThe joystick module contains the logic for x and y axis movement for the two joysticks, respectively.\nThe design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.\nThere is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.\nA helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.\nThere is also logic for updating the position of the sprite based on the analog input from the joystick.\nLogic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.\n\n\nCountdown module\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.\n\n\nGame end module\nThe game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.\nWhen the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.\nThe player cannot move their sprite after the game ends until they hold the joystick down for 5 seconds minimum. This will cause the game to reset and start over.\n\n\nMaze module\nThis module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.\n\n\nWall physics module\n\n\nTick module\n\n\nADC\n\n\nSPI\nXYZ"
+    "text": "Game Logic\n\nJoystick module\nThe joystick module contains the logic for x and y axis movement for the two joysticks, respectively.\nThe design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.\nThere is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.\nA helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.\nThere is also logic for updating the position of the sprite based on the analog input from the joystick.\nLogic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.\n\n\nButtons module\nThis module initializes the peripherals for the buttons on the joysticks in order to enable their usage.\n\n\nCountdown module\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.\n\n\nGame end module\nThe game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.\nWhen the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.\nThe player cannot move their sprite after the game ends until they press the joystick down. This will cause the game to proceed either to the next maze or to restart the current one, depending on if the players won or lost respectively.\n\n\nMaze module\nThis module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.\n\n\nWall physics module\nThis module makes sure that the sprite doesn’t glitch through the walls of the maze. It contains logic for preventing the sprite from leaving the screen, finding where the sprite hits the wall, and contains logic to stop the sprite from going through the wall.\n\n\nTick module\nThis module is used to make sure that the game logic runs at 60 Hz such that it matches the refresh rate of the VGA display. This is important because if the game logic runs at a different rate than the VGA display, it can cause glitches in the game. TIM6 and interrupts are utilized in order to make this happen.\n\n\nADC module\nThis module is used to initialize and read the ADC logic. Appropriate peripherals were used in order to initialize the ADC logic and read the analog input from the joysticks. The ADC logic is used to read the analog input from the joysticks and convert it to a digital value that can be used by the game logic.\n\n\nSPI module\nThis module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file spi_receiver.sv.\n\n\nFPGA module\nThis module builds the packets from the MCU and sends them over to the FPGA with the SPI driver. It does this by converting binary values to decimal, loading the maze into the FPGA, and sending the game state to the FPGA."
   },
   {
     "objectID": "mcu-design.html#schematics",
     "href": "mcu-design.html#schematics",
     "title": "MCU Design",
     "section": "Schematics",
-    "text": "Schematics\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit."
-  },
-  {
-    "objectID": "mcu-design.html#results",
-    "href": "mcu-design.html#results",
-    "title": "MCU Design",
-    "section": "Results",
-    "text": "Results"
+    "text": "Schematics\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit.\n\n\n\nFigure 1 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector."
   },
   {
     "objectID": "fpga-design.html",
@@ -74,7 +67,7 @@
     "href": "fpga-design.html#schematics",
     "title": "FPGA Design",
     "section": "Schematics",
-    "text": "Schematics\nxyz"
+    "text": "Schematics\nThe schematic involving the entire system is illustrated in the MCU Design Schematics section."
   },
   {
     "objectID": "fpga-design.html#results",
@@ -88,49 +81,49 @@
     "href": "documentation.html",
     "title": "Documentation",
     "section": "",
-    "text": "The Github repository link is found here.\nnote: make sure to have a README in the repo"
+    "text": "The Github repository link is found here.\nThe README is available in the link above."
   },
   {
     "objectID": "documentation.html#hardware-overview",
     "href": "documentation.html#hardware-overview",
     "title": "Documentation",
     "section": "",
-    "text": "The Github repository link is found here.\nnote: make sure to have a README in the repo"
+    "text": "The Github repository link is found here.\nThe README is available in the link above."
   },
   {
     "objectID": "documentation.html#fpga---vga-display",
     "href": "documentation.html#fpga---vga-display",
     "title": "Documentation",
     "section": "FPGA - VGA Display",
-    "text": "FPGA - VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. According to insert link here, the standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nTo view more information about the VGA display in depth, see the FPGA Design page."
+    "text": "FPGA - VGA Display\nTo display the maze game, the team used a 640 x 480 px VGA display from the HMC Stockroom. The standard refresh rate of a VGA display is 60 Hz, since this rate allows for there to be no obvious frame discontinuity for the human eye. The DE-15 female connector was used to send signals between the FPGA and the VGA.\nTo view more information about the VGA display in depth, see the FPGA Design page."
   },
   {
     "objectID": "documentation.html#mcu---game-logic",
     "href": "documentation.html#mcu---game-logic",
     "title": "Documentation",
     "section": "MCU - Game Logic",
-    "text": "MCU - Game Logic\nThe game logic involves reading the player’s joystick inputs, managing the countdown timer, handling wall logic, and communicating with the FPGA over SPI. The MCU is responsible for managing the game logic of the two-player maze.\nTo view more information about the game logic in depth, see the MCU Design page."
+    "text": "MCU - Game Logic\nThe MCU is responsible for managing the game logic of the two-player maze. The game logic involves reading the player’s joystick inputs, managing the countdown timer, ADC logic, the game end message, handling wall logic, containing the maze design, and communicating with the FPGA over SPI.\nTo view more information about the game logic in depth, see the MCU Design page."
   },
   {
     "objectID": "documentation.html#system-diagram",
     "href": "documentation.html#system-diagram",
     "title": "Documentation",
     "section": "System Diagram",
-    "text": "System Diagram\n Figure 1: System Block Diagram"
+    "text": "System Diagram\n Figure 1: System Block Diagram\nFigure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display."
   },
   {
     "objectID": "documentation.html#bill-of-materials",
     "href": "documentation.html#bill-of-materials",
     "title": "Documentation",
     "section": "Bill of Materials",
-    "text": "Bill of Materials\n\n\n\n\n\n\n\n\n\n\nName\nSupplier\nQuantity\nPrice (including tax + shipping)\n\n\n\n\n\n2-axis analog thumb joystick module\nAmazon\nx1\n$4.85\n\n\n\nDE-15 (VGA) female connector\nAmazon\nx1\n$9.92\n\n\n\nVGA Display\nHMC Stockroom\nx1\n$0\n\n\n\nSTM32L432KC Microcontroller\nSTMicroelectronics\nx1\nE155 teaching team\n\n\n\nUPDuino v3.1 ICE40 UP5K FPGA\ntinyVision.ai\nx1\nE155 teaching team\n\n\n\n\n\nTotal\n$19.62\n\n\n\n\nThe following links are provided for reference to the hardware used in this project:\n\n2-axis analog thumb joystick module purchase link\n2-axis analog thumb joystick module datasheet\nDE-15 (VGA) female connector purchase link"
+    "text": "Bill of Materials\n\n\n\n\n\n\n\n\n\n\nName\nSupplier\nQuantity\nPrice (including tax + shipping)\n\n\n\n\n\n2-axis analog thumb joystick module\nAmazon\nx1\n$4.85\n\n\n\nDE-15 (VGA) female connector\nAmazon\nx1\n$9.92\n\n\n\nVGA Display\nHMC Stockroom\nx1\n$0\n\n\n\nSTM32L432KC Microcontroller\nSTMicroelectronics\nx1\nE155 teaching team\n\n\n\nUPDuino v3.1 ICE40 UP5K FPGA\ntinyVision.ai\nx1\nE155 teaching team\n\n\n\n\n\nTotal\n$19.62"
   },
   {
     "objectID": "documentation.html#references",
     "href": "documentation.html#references",
     "title": "Documentation",
     "section": "References",
-    "text": "References\nXYZ"
+    "text": "References\n\nMCU - STM32L432KC [Reference Manual, Datasheet, Programming Manual]\nFPGA - iCE40UP [Datasheet, Oscillator User Guide]\nDE-15 (VGA) female connector [Purchase Link, Universal DE-15 Pin assignments]\n2-Axis Analog Thumb Joystick Module [Datasheet]\nE155 Breakout Board [Schematics, Adapter Schematics]"
   },
   {
     "objectID": "index.html",
@@ -151,7 +144,7 @@
     "href": "index.html#project-motivation",
     "title": "Two-Player Maze Game",
     "section": "Project Motivation",
-    "text": "Project Motivation\nXYZ"
+    "text": "Project Motivation\nThe team enjoys playing multiplayer games with their friends, and this was a big part of their childhood growing up. Taking inspiration from this, the team wanted to make a game that was multiplayer and involved communication, and decided to make this two-player maze game that forces you to talk to your teammate in order to finish the maze."
   },
   {
     "objectID": "index.html#project-demo",
@@ -179,34 +172,20 @@
     "href": "results.html",
     "title": "Results",
     "section": "",
-    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos!"
+    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable"
   },
   {
     "objectID": "results.html#project-demonstration",
     "href": "results.html#project-demonstration",
     "title": "Results",
     "section": "",
-    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos!"
+    "text": "Add a video here. videos should be titled  to clearly identify your videos in the folder.\nUse the storytelling worksheet to help plan and structure your video: https://hmc-e155.github.io/project/storytelling-worksheet.html\nalso add photos! + ANY quantitative results you have (e.g. timing, power, etc.) in this section if applicable"
   },
   {
-    "objectID": "results.html#verification",
-    "href": "results.html#verification",
+    "objectID": "results.html#project-photos",
+    "href": "results.html#project-photos",
     "title": "Results",
-    "section": "Verification",
-    "text": "Verification\nThe system can be checked at both the module and hardware levels:\n\nConfirm that VGA synchronization and the active display region follow the intended timing.\nVerify that SPI messages update reel outcomes and credit displays.\nXYZ"
-  },
-  {
-    "objectID": "results.html#project-development",
-    "href": "results.html#project-development",
-    "title": "Results",
-    "section": "Project Development",
-    "text": "Project Development\nAdd photos of the completed hardware, development milestones, and any quantitative results here."
-  },
-  {
-    "objectID": "results.html#quantitative-results-where-applicable",
-    "href": "results.html#quantitative-results-where-applicable",
-    "title": "Results",
-    "section": "Quantitative Results (where applicable)",
-    "text": "Quantitative Results (where applicable)"
+    "section": "Project Photos",
+    "text": "Project Photos\nXYZ"
   }
 ]
