@@ -11,28 +11,28 @@
     "href": "mcu-design.html",
     "title": "MCU Design",
     "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI."
+    "text": "The MCU runs the game logic for the two-player maze. It reads both joysticks with the ADC, moves the dot, checks for wall collisions, keeps track of the countdown and the win/lose state, and sends the maze and game state to the FPGA over SPI. Everything runs from a 60 Hz game tick. Each tick, the MCU reads the joysticks, updates the game, and sends one game-state packet to the FPGA."
   },
   {
     "objectID": "mcu-design.html#overview",
     "href": "mcu-design.html#overview",
     "title": "MCU Design",
     "section": "",
-    "text": "The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI."
+    "text": "The MCU runs the game logic for the two-player maze. It reads both joysticks with the ADC, moves the dot, checks for wall collisions, keeps track of the countdown and the win/lose state, and sends the maze and game state to the FPGA over SPI. Everything runs from a 60 Hz game tick. Each tick, the MCU reads the joysticks, updates the game, and sends one game-state packet to the FPGA."
   },
   {
     "objectID": "mcu-design.html#game-logic",
     "href": "mcu-design.html#game-logic",
     "title": "MCU Design",
     "section": "Game Logic",
-    "text": "Game Logic\n\nJoystick module\nThe joystick module contains the logic for x and y axis movement for the two joysticks, respectively.\nThe design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.\nThere is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.\nA helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.\nThere is also logic for updating the position of the sprite based on the analog input from the joystick.\nLogic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.\n\n\nButtons module\nThis module initializes the peripherals for the buttons on the joysticks in order to enable their usage.\n\n\nCountdown module\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.\n\n\nGame end module\nThe game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.\nWhen the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.\nThe player cannot move their sprite after the game ends until they press the joystick down. This will cause the game to proceed either to the next maze or to restart the current one, depending on if the players won or lost respectively.\n\n\nMaze module\nThis module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.\n\n\nWall physics module\nThis module makes sure that the sprite doesn’t glitch through the walls of the maze. It contains logic for preventing the sprite from leaving the screen, finding where the sprite hits the wall, and contains logic to stop the sprite from going through the wall.\n\n\nTick module\nThis module is used to make sure that the game logic runs at 60 Hz such that it matches the refresh rate of the VGA display. This is important because if the game logic runs at a different rate than the VGA display, it can cause glitches in the game. TIM6 and interrupts are utilized in order to make this happen.\n\n\nADC module\nThis module is used to initialize and read the ADC logic. Appropriate peripherals were used in order to initialize the ADC logic and read the analog input from the joysticks. The ADC logic is used to read the analog input from the joysticks and convert it to a digital value that can be used by the game logic.\n\n\nSPI module\nThis module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file spi_receiver.sv.\n\n\nFPGA module\nThis module builds the packets from the MCU and sends them over to the FPGA with the SPI driver. It does this by converting binary values to decimal, loading the maze into the FPGA, and sending the game state to the FPGA."
+    "text": "Game Logic\n\nJoystick module\njoystick.c\nThe joystick module contains the logic for x- and y-axis movement for the two joysticks, respectively. It takes the analog input from each joystick and calibrates it to determine the movement and direction of the sprite.\n\nStartup: The sprite’s initial state is set so that it starts motionless instead of drifting when the game begins.\nVelocity: A helper function computes the sprite’s velocity from how far the player pushes the joystick from its center. The farther the joystick is pushed, the faster the dot moves.\nPosition: The sprite’s position is updated every tick based on the analog input from the joystick.\nScreen bounds: The sprite is kept within the VGA display so that it never goes off-screen.\n\n\n\nButtons module\nbuttons.c\nThis module initializes the GPIO pins for the push buttons on the joysticks so they can be used to restart the game.\n\n\nCountdown module\ncountdown.c\nThe countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.\nWhen the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.\n\n\nGame end module\ngame_end.c\nThe game end module determines when the game is over. The game can end in two ways:\n\nWin: The players reach the goal, and “YOU WIN” is shown on the VGA display.\nLose: The countdown timer reaches 0, and “YOU LOSE” is shown on the VGA display.\n\nAfter the game ends, the players cannot move the sprite until one of them presses down on a joystick. After a win, this moves on to the next maze. After a loss, it restarts the current maze.\n\n\nMaze module\nmaze.c\nThis module contains the maze designs, stored as rows of 40 tiles with 5 bytes per row.\n\nRows 0–2: the HUD strip at the top of the screen, where no maze is drawn\nRows 3–29: the maze itself, which is 39 tiles wide\n\n\n\nWall physics module\nwalls.c\nThis module makes sure the sprite doesn’t glitch through the walls of the maze. It contains logic for:\n\nKeeping the sprite from leaving the screen\nFinding where the sprite hits a wall\nStopping the sprite from moving through the wall\n\n\n\nTick module\ntick.c\nThis module is used to make sure that the game logic runs at 60 Hz such that it matches the refresh rate of the VGA display. This is important because if the game logic runs at a different rate than the VGA display, it can cause glitches in the game. TIM6 and interrupts are utilized in order to make this happen.\n\n\nADC module\nadc.c\nThis module is used to initialize and read the ADC logic. Appropriate peripherals were used in order to initialize the ADC logic and read the analog input from the joysticks. The ADC logic is used to read the analog input from the joysticks and convert it to a digital value that can be used by the game logic.\n\n\nSPI module\nspi.c\nThis module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file spi_receiver.sv.\n\n\nFPGA module\nfpga.c\nThis module builds the packets from the MCU and sends them to the FPGA using the SPI driver. It:\n\nLoads the maze into the FPGA\nSends the 48-bit (6-byte) game state to the FPGA every tick\nConverts the remaining time from seconds into BCD digits, so the FPGA can display each digit directly"
   },
   {
     "objectID": "mcu-design.html#schematics",
     "href": "mcu-design.html#schematics",
     "title": "MCU Design",
     "section": "Schematics",
-    "text": "Schematics\n\n\n\n\n\n\nNoteJoystick Schematic\n\n\n\n\n\n\nFigure 1: Schematic of the physical circuit.\n\n\n\nFigure 1 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector."
+    "text": "Schematics\nThe schematic involving the entire system is illustrated in the Documentation Schematics section."
   },
   {
     "objectID": "fpga-design.html",
@@ -81,7 +81,7 @@
     "href": "fpga-design.html#schematics",
     "title": "FPGA Design",
     "section": "Schematics",
-    "text": "Schematics\nThe schematic involving the entire system is illustrated in the MCU Design Schematics section."
+    "text": "Schematics\nThe schematic involving the entire system is illustrated in the Documentation Schematics section."
   },
   {
     "objectID": "fpga-design.html#results",
@@ -95,14 +95,28 @@
     "href": "documentation.html",
     "title": "Documentation",
     "section": "",
-    "text": "The Github repository link is found here.\nThe README is available in the link above."
+    "text": "Figure 1: System Block Diagram\n\n\nFigure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display."
+  },
+  {
+    "objectID": "documentation.html#system-diagram",
+    "href": "documentation.html#system-diagram",
+    "title": "Documentation",
+    "section": "",
+    "text": "Figure 1: System Block Diagram\n\n\nFigure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display."
   },
   {
     "objectID": "documentation.html#hardware-overview",
     "href": "documentation.html#hardware-overview",
     "title": "Documentation",
-    "section": "",
-    "text": "The Github repository link is found here.\nThe README is available in the link above."
+    "section": "Hardware Overview",
+    "text": "Hardware Overview\nThe project adds three new pieces of hardware beyond what we used in the E155 labs:\nJoysticks (ADC). Each player uses a 2-axis analog thumb joystick. Each axis is a potentiometer whose output voltage changes as the stick moves. The MCU reads those voltages with its ADC, a peripheral we had not used in the labs. Player 1’s horizontal output connects to PA0 (ADC1_IN5), and Player 2’s vertical output connects to PA1 (ADC1_IN6), so each player controls only one axis of the dot. The joysticks are powered from 3.3 V instead of 5 V, which keeps their outputs within the ADC’s 0–3.3 V input range.\nEmbedded Block RAM (EBR). A full 640 × 480 frame buffer would not fit in the iCE40 UP5K’s memory, so the FPGA stores only the maze layout in its embedded block RAM. The maze is a 40 × 30 grid of 16 × 16 pixel tiles, with each tile stored as one bit (wall or corridor). The whole maze is 1,200 bits, or 150 bytes, and fits in a single EBR block. The MCU sends the maze over SPI at startup, and the FPGA reads it back as each pixel is drawn.\nVGA display. The FPGA drives a 640 × 480 VGA monitor at 60 Hz through a DE-15 female connector. HSYNC and VSYNC connect directly to pins 13 and 14. The red, green, and blue signals each pass through a series resistor to bring the FPGA’s 3.3 V output down to the roughly 0.7 V that VGA expects, and connect to pins 1, 2, and 3. The FPGA’s PLL generates the 25.125 MHz pixel clock from the UPduino’s 12 MHz crystal."
+  },
+  {
+    "objectID": "documentation.html#schematic",
+    "href": "documentation.html#schematic",
+    "title": "Documentation",
+    "section": "Schematic",
+    "text": "Schematic\n\n\n\nFigure 2: Schematic of the physical circuit.\n\n\nFigure 2 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.\n\n\n\n\n\n\n\n\nSignal\nFrom\nTo\n\n\n\n\nPlayer 1 VRx\nJoystick 1\nMCU PA0 (ADC1_IN5)\n\n\nPlayer 2 VRy\nJoystick 2\nMCU PA1 (ADC1_IN6)\n\n\nRestart button\nJoystick SW\nMCU PB0 / PB1 (internal pull-up)\n\n\nSPI SCK\nMCU PB3\nFPGA\n\n\nSPI COPI\nMCU PB5\nFPGA\n\n\nSPI CS\nMCU PA11\nFPGA\n\n\nHSYNC\nFPGA P13\nDE-15 pin 13\n\n\nVSYNC\nFPGA P12\nDE-15 pin 14\n\n\nRed / Green / Blue\nFPGA P10, P19, P20 (through resistors)\nDE-15 pins 1 / 2 / 3\n\n\nGround\nBoard ground\nDE-15 pin 10"
   },
   {
     "objectID": "documentation.html#fpga---vga-display",
@@ -119,11 +133,11 @@
     "text": "MCU - Game Logic\nThe MCU is responsible for managing the game logic of the two-player maze. The game logic involves reading the player’s joystick inputs, managing the countdown timer, ADC logic, the game end message, handling wall logic, containing the maze design, and communicating with the FPGA over SPI.\nTo view more information about the game logic in depth, see the MCU Design page."
   },
   {
-    "objectID": "documentation.html#system-diagram",
-    "href": "documentation.html#system-diagram",
+    "objectID": "documentation.html#source-code",
+    "href": "documentation.html#source-code",
     "title": "Documentation",
-    "section": "System Diagram",
-    "text": "System Diagram\n Figure 1: System Block Diagram\nFigure 1 shows the system block diagram of the two-player maze game, highlighting how the MCU and FPGA communicate with each other and the VGA display. The MCU is responsible for managing the game logic, while the FPGA is responsible for managing the VGA display."
+    "section": "Source Code",
+    "text": "Source Code\nThe Github repository link is found here."
   },
   {
     "objectID": "documentation.html#bill-of-materials",

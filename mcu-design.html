@@ -177,79 +177,90 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The MCU manages the game logic of the two-player maze. It reads the player’s joystick inputs, manages the countdown timer, handles wall logic, contains the maze design, ADC logic, and communicates with the FPGA over SPI.</p>
+<p>The MCU runs the game logic for the two-player maze. It reads both joysticks with the ADC, moves the dot, checks for wall collisions, keeps track of the countdown and the win/lose state, and sends the maze and game state to the FPGA over SPI. Everything runs from a 60 Hz game tick. Each tick, the MCU reads the joysticks, updates the game, and sends one game-state packet to the FPGA.</p>
 </section>
 <section id="game-logic" class="level2">
 <h2 class="anchored" data-anchor-id="game-logic">Game Logic</h2>
 <section id="joystick-module" class="level3">
 <h3 class="anchored" data-anchor-id="joystick-module">Joystick module</h3>
-<p>The joystick module contains the logic for x and y axis movement for the two joysticks, respectively.</p>
-<p>The design for this takes the analog input from the joystick and calibrates those inputs to determine the movement and direction of the sprite.</p>
-<p>There is logic for the initial position of the sprite so that it starts motionless, rather than drifting upon game startup.</p>
-<p>A helper function for computing the velocity of the sprite is included to account for joystick movement. The more the user pushes the joystick from its center, the faster the dot will move. This helper function calculates the appropriate velocity to add onto the sprite based on how far the player pushes the joystick from its center.</p>
-<p>There is also logic for updating the position of the sprite based on the analog input from the joystick.</p>
-<p>Logic for making the sprite stay within the VGA display is also included, so that the sprite does not go off-screen.</p>
+<p><code>joystick.c</code></p>
+<p>The joystick module contains the logic for x- and y-axis movement for the two joysticks, respectively. It takes the analog input from each joystick and calibrates it to determine the movement and direction of the sprite.</p>
+<ul>
+<li><strong>Startup</strong>: The sprite’s initial state is set so that it starts motionless instead of drifting when the game begins.</li>
+<li><strong>Velocity</strong>: A helper function computes the sprite’s velocity from how far the player pushes the joystick from its center. The farther the joystick is pushed, the faster the dot moves.</li>
+<li><strong>Position</strong>: The sprite’s position is updated every tick based on the analog input from the joystick.</li>
+<li><strong>Screen bounds</strong>: The sprite is kept within the VGA display so that it never goes off-screen.</li>
+</ul>
 </section>
 <section id="buttons-module" class="level3">
 <h3 class="anchored" data-anchor-id="buttons-module">Buttons module</h3>
-<p>This module initializes the peripherals for the buttons on the joysticks in order to enable their usage.</p>
+<p><code>buttons.c</code></p>
+<p>This module initializes the GPIO pins for the push buttons on the joysticks so they can be used to restart the game.</p>
 </section>
 <section id="countdown-module" class="level3">
 <h3 class="anchored" data-anchor-id="countdown-module">Countdown module</h3>
+<p><code>countdown.c</code></p>
 <p>The countdown module contains a 2-minute timer that is the amount of time the players have to complete the maze. The countdown timer is displayed on the VGA display.</p>
 <p>When the timer reaches 0, the game stops and displays a “YOU LOSE” message on the VGA display. These messages are controlled by logic in the game end module.</p>
 </section>
 <section id="game-end-module" class="level3">
 <h3 class="anchored" data-anchor-id="game-end-module">Game end module</h3>
-<p>The game end module contains the logic for determining when the game is over. The game can end in two ways: either the players complete the maze or the countdown timer reaches 0.</p>
-<p>When the players complete the maze, a “YOU WIN” message is displayed on the VGA display. When the countdown timer reaches 0, a “YOU LOSE” message is displayed on the VGA display.</p>
-<p>The player cannot move their sprite after the game ends until they press the joystick down. This will cause the game to proceed either to the next maze or to restart the current one, depending on if the players won or lost respectively.</p>
+<p><code>game_end.c</code></p>
+<p>The game end module determines when the game is over. The game can end in two ways:</p>
+<ul>
+<li>Win: The players reach the goal, and “YOU WIN” is shown on the VGA display.</li>
+<li>Lose: The countdown timer reaches 0, and “YOU LOSE” is shown on the VGA display.</li>
+</ul>
+<p>After the game ends, the players cannot move the sprite until one of them presses down on a joystick. After a win, this moves on to the next maze. After a loss, it restarts the current maze.</p>
 </section>
 <section id="maze-module" class="level3">
 <h3 class="anchored" data-anchor-id="maze-module">Maze module</h3>
-<p>This module contains the design of the maze in rows of 40 tiles, with each row containing 5 bytes. Rows 0-2 are the HUD strip, so the maze draws nothing there. Rows 3-29 contain the maze drawing, which is 39 tiles wide.</p>
+<p><code>maze.c</code></p>
+<p>This module contains the maze designs, stored as rows of 40 tiles with 5 bytes per row.</p>
+<ul>
+<li>Rows 0–2: the HUD strip at the top of the screen, where no maze is drawn</li>
+<li>Rows 3–29: the maze itself, which is 39 tiles wide</li>
+</ul>
 </section>
 <section id="wall-physics-module" class="level3">
 <h3 class="anchored" data-anchor-id="wall-physics-module">Wall physics module</h3>
-<p>This module makes sure that the sprite doesn’t glitch through the walls of the maze. It contains logic for preventing the sprite from leaving the screen, finding where the sprite hits the wall, and contains logic to stop the sprite from going through the wall.</p>
+<p><code>walls.c</code></p>
+<p>This module makes sure the sprite doesn’t glitch through the walls of the maze. It contains logic for:</p>
+<ul>
+<li>Keeping the sprite from leaving the screen</li>
+<li>Finding where the sprite hits a wall</li>
+<li>Stopping the sprite from moving through the wall</li>
+</ul>
 </section>
 <section id="tick-module" class="level3">
 <h3 class="anchored" data-anchor-id="tick-module">Tick module</h3>
+<p><code>tick.c</code></p>
 <p>This module is used to make sure that the game logic runs at 60 Hz such that it matches the refresh rate of the VGA display. This is important because if the game logic runs at a different rate than the VGA display, it can cause glitches in the game. TIM6 and interrupts are utilized in order to make this happen.</p>
 </section>
 <section id="adc-module" class="level3">
 <h3 class="anchored" data-anchor-id="adc-module">ADC module</h3>
+<p><code>adc.c</code></p>
 <p>This module is used to initialize and read the ADC logic. Appropriate peripherals were used in order to initialize the ADC logic and read the analog input from the joysticks. The ADC logic is used to read the analog input from the joysticks and convert it to a digital value that can be used by the game logic.</p>
 </section>
 <section id="spi-module" class="level3">
 <h3 class="anchored" data-anchor-id="spi-module">SPI module</h3>
-<p>This module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file spi_receiver.sv.</p>
+<p><code>spi.c</code></p>
+<p>This module initializes the SPI logic and contains the logic for sending the game data to the FPGA. 48-bit (6-byte) packets are sent to the FPGA to match the file <code>spi_receiver.sv</code>.</p>
 </section>
 <section id="fpga-module" class="level3">
 <h3 class="anchored" data-anchor-id="fpga-module">FPGA module</h3>
-<p>This module builds the packets from the MCU and sends them over to the FPGA with the SPI driver. It does this by converting binary values to decimal, loading the maze into the FPGA, and sending the game state to the FPGA.</p>
+<p><code>fpga.c</code></p>
+<p>This module builds the packets from the MCU and sends them to the FPGA using the SPI driver. It:</p>
+<ul>
+<li>Loads the maze into the FPGA</li>
+<li>Sends the 48-bit (6-byte) game state to the FPGA every tick</li>
+<li>Converts the remaining time from seconds into BCD digits, so the FPGA can display each digit directly</li>
+</ul>
 </section>
 </section>
 <section id="schematics" class="level2">
 <h2 class="anchored" data-anchor-id="schematics">Schematics</h2>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Joystick Schematic
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><img src="images/schematic.jpg" class="img-fluid"></p>
-<p>Figure 1: Schematic of the physical circuit.</p>
-</div>
-</div>
-</div>
-<p>Figure 1 contains the schematic of the physical circuit involving the entire system: the FPGA, MCU, joysticks, and VGA connector.</p>
+<p>The schematic involving the entire system is illustrated in the <a href="./documentation.html">Documentation</a> Schematics section.</p>
 
 
 </section>
